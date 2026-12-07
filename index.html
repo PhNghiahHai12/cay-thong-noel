@@ -2,20 +2,20 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cây Thông Tên Giáng Sinh ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cây Thông Tên Giáng Sinh — 16:9 Responsive ✨</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts with full Vietnamese support -->
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;700;800&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@600;700&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --tree-font: 'Be Vietnam Pro', sans-serif;
+      --tree-font: 'Baloo 2', sans-serif;
       --glow-intensity: 1;
     }
 
@@ -31,46 +31,77 @@
       height: 100dvh;
       overflow: hidden;
       font-family: 'Be Vietnam Pro', sans-serif;
-      background-color: #060b19;
+      background: radial-gradient(circle at 20% 20%, #111c38 0%, #050814 55%, #02040a 100%);
       color: #f8fafc;
       user-select: none;
     }
 
-    /* ================= STAGE BACKGROUNDS ================= */
+    /* ================= KHUNG SÂN KHẤU 16:9 TRÀN MÀN HÌNH (RESPONSIVE PC & MOBILE) ================= */
+    .stage-widescreen {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Tự động dịch vùng hiển thị khi mở bảng tùy chỉnh bên phải trên máy tính */
+    .desktop-shift {
+      transition: padding-right 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 768px) {
+      .drawer-is-open .desktop-shift {
+        padding-right: 392px;
+      }
+    }
+
+    /* Hỗ trợ vùng an toàn đáy màn hình điện thoại (iPhone notch / thanh cử chỉ) */
+    .safe-bottom {
+      padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+    }
+
+    /* ================= NỀN KHUNG CẢNH ================= */
     .bg-village {
-      background: radial-gradient(circle at 76% 48%, rgba(255, 198, 92, 0.22) 0%, rgba(255, 170, 60, 0.05) 26%, transparent 55%),
-                  linear-gradient(180deg, #050a18 0%, #0b1630 42%, #142548 74%, #1b3158 100%);
+      background:
+        radial-gradient(circle at 78% 46%, rgba(255, 200, 95, 0.24) 0%, rgba(255, 165, 60, 0.06) 28%, transparent 56%),
+        linear-gradient(180deg, #050a19 0%, #0d1a38 42%, #172c56 76%, #1f3968 100%);
     }
 
     .bg-aurora {
-      background: linear-gradient(180deg, #030712 0%, #071426 45%, #0c2238 80%, #102a42 100%);
+      background: linear-gradient(180deg, #020612 0%, #07162b 45%, #0c2540 80%, #10304c 100%);
+    }
+
+    .bg-rose {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(244, 114, 182, 0.25) 0%, transparent 48%),
+        radial-gradient(circle at 80% 60%, rgba(168, 85, 247, 0.24) 0%, transparent 52%),
+        linear-gradient(180deg, #13071d 0%, #240f36 48%, #34164a 82%, #1d0c2e 100%);
     }
 
     .bg-minimal {
-      background: radial-gradient(circle at 50% 42%, #132242 0%, #091124 58%, #040711 100%);
+      background: radial-gradient(circle at 50% 42%, #152548 0%, #091124 60%, #040711 100%);
     }
 
-    /* Aurora animated ribbons */
+    /* Dải cực quang chuyển động */
     .aurora-ribbon {
       position: absolute;
-      inset: -10% -20% 25% -20%;
+      inset: -12% -25% 28% -25%;
       filter: blur(42px);
-      opacity: 0.65;
+      opacity: 0.68;
       pointer-events: none;
       animation: auroraFlow 14s ease-in-out infinite alternate;
       background:
-        radial-gradient(ellipse 55% 32% at 28% 35%, rgba(16, 185, 129, 0.55), transparent 70%),
-        radial-gradient(ellipse 50% 28% at 70% 28%, rgba(56, 189, 248, 0.45), transparent 70%),
-        radial-gradient(ellipse 45% 26% at 52% 48%, rgba(168, 85, 247, 0.4), transparent 72%);
+        radial-gradient(ellipse 55% 32% at 28% 35%, rgba(16, 185, 129, 0.6), transparent 70%),
+        radial-gradient(ellipse 50% 28% at 72% 28%, rgba(56, 189, 248, 0.5), transparent 70%),
+        radial-gradient(ellipse 46% 26% at 50% 50%, rgba(168, 85, 247, 0.42), transparent 72%);
     }
 
     @keyframes auroraFlow {
-      0%   { transform: translateX(-4%) translateY(0%) scale(1) rotate(-2deg); }
-      50%  { transform: translateX(4%) translateY(-3%) scale(1.06) rotate(2deg); }
+      0%   { transform: translateX(-5%) translateY(0%) scale(1) rotate(-2deg); }
+      50%  { transform: translateX(5%) translateY(-3%) scale(1.07) rotate(2deg); }
       100% { transform: translateX(-2%) translateY(2%) scale(1.02) rotate(-1deg); }
     }
 
-    /* Twinkling background stars */
+    /* Sao lấp lánh */
     .bg-star {
       position: absolute;
       border-radius: 9999px;
@@ -80,57 +111,82 @@
     }
 
     @keyframes starTwinkle {
-      0%, 100% { opacity: 0.25; transform: scale(0.85); }
-      50%      { opacity: 1; transform: scale(1.2); }
+      0%, 100% { opacity: 0.22; transform: scale(0.8); }
+      50%      { opacity: 1; transform: scale(1.25); }
     }
 
-    /* Streetlamp bokeh pulse */
-    .lamp-glow {
-      animation: lampPulse 4.5s ease-in-out infinite;
-    }
-    @keyframes lampPulse {
-      0%, 100% { opacity: 0.85; transform: scale(1); }
-      50%      { opacity: 1; transform: scale(1.06); }
-    }
-
-    /* ================= FAIRY LIGHTS ================= */
+    /* Dây đèn nháy */
     .bulb {
       transform-box: fill-box;
       transform-origin: center;
-      animation: bulbTwinkle var(--b-dur, 2.4s) ease-in-out infinite;
+      animation: bulbTwinkle var(--b-dur, 2.2s) ease-in-out infinite;
       animation-delay: var(--b-delay, 0s);
     }
     @keyframes bulbTwinkle {
       0%, 100% { opacity: 0.45; filter: brightness(0.85); }
-      50%      { opacity: 1; filter: brightness(1.45); }
+      50%      { opacity: 1; filter: brightness(1.55); }
     }
 
-    /* ================= TREE STAR & ROWS ================= */
+    /* ================= IG STORY HEADER & PROGRESS ================= */
+    .ig-avatar-ring {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      padding: 2px;
+    }
+
+    .ig-progress-fill {
+      width: 0%;
+      animation: igStoryProgress 18s linear infinite;
+    }
+    @keyframes igStoryProgress {
+      0%   { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* Sóng nhạc nhỏ trên thanh IG */
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 9999px;
+      background: #34d399;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+    .music-playing .eq-bar {
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+    }
+    .music-playing .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+    .music-playing .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes eqBounce {
+      0%   { height: 4px; }
+      100% { height: 13px; }
+    }
+
+    /* ================= CÂY THÔNG TÊN & NGÔI SAO ================= */
     .star-halo {
       animation: starHaloPulse 2.6s ease-in-out infinite;
     }
     @keyframes starHaloPulse {
       0%, 100% {
         transform: scale(1);
-        filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.85)) drop-shadow(0 0 24px rgba(250, 204, 21, 0.55));
+        filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.9)) drop-shadow(0 0 24px rgba(250, 204, 21, 0.55));
       }
       50% {
-        transform: scale(1.1);
-        filter: drop-shadow(0 0 16px rgba(254, 240, 138, 1)) drop-shadow(0 0 36px rgba(245, 158, 11, 0.85));
+        transform: scale(1.12);
+        filter: drop-shadow(0 0 16px rgba(254, 240, 138, 1)) drop-shadow(0 0 34px rgba(245, 158, 11, 0.85));
       }
     }
 
     .tree-row {
       font-family: var(--tree-font);
-      line-height: 1.12;
+      line-height: 1.14;
       white-space: pre;
       text-align: center;
       opacity: 0;
       transform: translateY(10px) scale(0.84);
-      animation: rowReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      -webkit-text-stroke: 1.2px rgba(5, 10, 24, 0.72);
+      animation: rowReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      -webkit-text-stroke: 1px rgba(5, 10, 24, 0.68);
       paint-order: stroke fill;
       letter-spacing: 0.02em;
+      transition: background 0.25s ease, padding 0.25s ease, border-radius 0.25s ease;
     }
 
     @keyframes rowReveal {
@@ -140,47 +196,135 @@
       }
     }
 
-    /* Twinkling ornament letters for "Đèn Nhấp Nháy" theme */
+    /* 4 chế độ hộp chữ nút "A" kiểu IG */
+    .tree-box-glass {
+      background: rgba(8, 15, 32, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 1px 12px;
+      border-radius: 9px;
+      margin-top: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tree-box-frost {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 1px 12px;
+      border-radius: 9px;
+      margin-top: 2px;
+      -webkit-text-stroke: 0px transparent !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .tree-box-neon {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      padding: 1px 12px;
+      border-radius: 9999px;
+      margin-top: 2px;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Chữ nhấp nháy nhiều màu */
     .ornament-char {
       display: inline-block;
       animation: ornamentFlash var(--o-dur, 1.8s) ease-in-out infinite;
       animation-delay: var(--o-delay, 0s);
     }
-
     @keyframes ornamentFlash {
       0%, 100% { filter: brightness(0.95); }
       50%      { filter: brightness(1.55) drop-shadow(0 0 10px currentColor); }
     }
 
-    /* ================= GLASSMORPHIC DRAWER ================= */
-    .glass-panel {
-      background: rgba(9, 15, 31, 0.74);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    /* ================= QUÀ GIÁNG SINH TƯƠNG TÁC ================= */
+    .gift-item {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+      animation: giftPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+    .gift-item:hover {
+      transform: translateY(-6px) scale(1.1);
+      filter: drop-shadow(0 10px 16px rgba(253, 224, 71, 0.35));
+    }
+    .gift-bounce {
+      animation: giftBounceClick 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+    @keyframes giftPopIn {
+      from { opacity: 0; transform: scale(0.4) translateY(16px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes giftBounceClick {
+      0%   { transform: scale(1) rotate(0deg); }
+      30%  { transform: scale(1.24) translateY(-10px) rotate(-6deg); }
+      60%  { transform: scale(0.95) translateY(0px) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
     }
 
-    /* Custom subtle scrollbar inside drawer */
+    /* Tim bay kiểu IG khi chạm đúp */
+    .ig-heart-pop {
+      position: absolute;
+      pointer-events: none;
+      z-index: 60;
+      animation: heartFloatUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      filter: drop-shadow(0 6px 16px rgba(244, 63, 94, 0.65));
+    }
+    @keyframes heartFloatUp {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(-12deg); }
+      25%  { opacity: 1; transform: translate(-50%, -70%) scale(1.25) rotate(8deg); }
+      100% { opacity: 0; transform: translate(-50%, -185%) scale(1.45) rotate(-6deg); }
+    }
+
+    /* Hạt lấp lánh khi bấm vào quà */
+    .sparkle-burst {
+      position: absolute;
+      pointer-events: none;
+      z-index: 55;
+      font-size: 16px;
+      animation: sparkleOut 0.85s ease-out forwards;
+    }
+    @keyframes sparkleOut {
+      0%   { opacity: 1; transform: translate(0, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); }
+    }
+
+    /* ================= BẢNG ĐIỀU KHIỂN KÍNH MỜ ================= */
+    .glass-panel {
+      background: rgba(11, 17, 34, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
     .drawer-scroll::-webkit-scrollbar {
       width: 5px;
+      height: 4px;
     }
     .drawer-scroll::-webkit-scrollbar-track {
       background: transparent;
     }
     .drawer-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       border-radius: 9999px;
     }
 
-    /* Custom range slider */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Thanh trượt tùy chỉnh */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 5px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
@@ -192,1641 +336,2027 @@
       background: #34d399;
       border: 2px solid #ecfdf5;
       cursor: pointer;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.65);
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
     }
 
-    /* Drawer hide/show transitions */
-    .drawer-desktop-hidden {
-      transform: translateX(115%);
+    /* Chế độ ẩn/hiện panel */
+    .editor-drawer-hidden {
+      transform: translateX(118%);
       opacity: 0;
       pointer-events: none;
     }
     @media (max-width: 767px) {
-      .drawer-desktop-hidden {
+      .editor-drawer-hidden {
         transform: translateY(115%);
+        opacity: 0;
+        pointer-events: none;
       }
     }
 
-    /* ================= FLOATING MUSIC ANIMATIONS ================= */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-    .music-disc-spin {
-      animation: spinSlow 4s linear infinite;
-    }
-    .eq-bar {
-      width: 3px;
-      border-radius: 9999px;
-      background: #34d399;
-      height: 5px;
-      transition: height 0.2s ease;
-    }
-    .music-playing .eq-bar {
-      animation: eqBounce 0.9s ease-in-out infinite alternate;
-    }
-    .music-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-    .music-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes eqBounce {
-      0%   { height: 4px; }
-      100% { height: 14px; }
+    /* Chế độ Clean View (ẩn UI trên màn hình để chụp ảnh) */
+    .clean-mode .ig-hud-hideable {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
   </style>
 </head>
-<body>
+<body class="relative w-full h-[100dvh] overflow-hidden">
 
-  <!-- ================= MAIN FULLSCREEN STAGE ================= -->
-  <div id="stage" class="relative w-full h-[100dvh] overflow-hidden bg-village transition-all duration-500">
+  <!-- ===================== KHUNG SÂN KHẤU 16:9 TOÀN MÀN HÌNH ===================== -->
+  <main id="storyFrame" class="stage-widescreen bg-village flex flex-col justify-between">
 
-    <!-- Custom Uploaded Background Image -->
-    <img id="customBgImg" alt="Ảnh nền tùy chọn" class="hidden absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" />
+    <!-- Ảnh nền tự tải từ máy -->
+    <img id="customBgImg" alt="Ảnh nền Giáng Sinh" class="hidden absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" />
+    <div id="customBgScrim" class="hidden absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/60 z-[1] pointer-events-none"></div>
 
-    <!-- Adjustable Dark Overlay (especially useful for custom photos) -->
-    <div id="bgOverlay" class="absolute inset-0 z-[1] pointer-events-none transition-opacity duration-200" style="background: rgba(4, 8, 20, 0.32);"></div>
+    <!-- Lớp cực quang (hiện khi chọn nền Cực Quang) -->
+    <div id="auroraLayer" class="aurora-ribbon hidden z-[1]"></div>
 
-    <!-- Aurora Ribbon Layer (shown in Aurora preset) -->
-    <div id="auroraLayer" class="hidden aurora-ribbon z-[1]"></div>
+    <!-- Lớp bầu trời sao lấp lánh -->
+    <div id="starsLayer" class="absolute inset-0 z-[2] pointer-events-none overflow-hidden"></div>
 
-    <!-- Twinkling Night Stars Layer -->
-    <div id="starsLayer" class="absolute inset-0 z-[2] pointer-events-none"></div>
-
-    <!-- Scenic Winter Night SVG Silhouettes (Village / Aurora / Minimal) -->
-    <svg id="sceneSvg" class="absolute inset-x-0 bottom-0 w-full h-[54%] z-[2] pointer-events-none" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="lampHaloGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.95" />
-          <stop offset="28%" stop-color="#f59e0b" stop-opacity="0.42" />
-          <stop offset="68%" stop-color="#f59e0b" stop-opacity="0.1" />
-          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="snowGroundGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.95" />
-          <stop offset="55%" stop-color="#bfdbfe" stop-opacity="0.98" />
-          <stop offset="100%" stop-color="#93c5fd" stop-opacity="1" />
-        </linearGradient>
-        <linearGradient id="hillFarGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.72" />
-          <stop offset="100%" stop-color="#0f1d36" stop-opacity="0.95" />
-        </linearGradient>
-        <linearGradient id="hillNearGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#172a4a" stop-opacity="0.9" />
-          <stop offset="100%" stop-color="#0b1426" stop-opacity="0.98" />
-        </linearGradient>
-      </defs>
-
-      <!-- Distant Snowy Hills -->
-      <g id="svgHills">
-        <path d="M0,360 Q240,260 520,335 T1060,310 T1440,340 L1440,540 L0,540 Z" fill="url(#hillFarGrad)" />
-        <path d="M0,405 Q320,330 680,395 T1440,375 L1440,540 L0,540 Z" fill="url(#hillNearGrad)" />
-      </g>
-
-      <!-- Village Silhouettes + Streetlamp (Village Preset) -->
-      <g id="svgVillage">
-        <!-- Distant pine silhouettes left -->
-        <g fill="#0c192e" opacity="0.92">
-          <polygon points="75,390 102,315 129,390" />
-          <polygon points="118,395 142,332 166,395" />
-          <polygon points="165,388 195,295 225,388" />
-          <polygon points="1240,385 1270,305 1300,385" />
-          <polygon points="1295,395 1322,328 1349,395" />
-          <polygon points="1350,390 1385,290 1420,390" />
+    <!-- Minh họa phố đêm tuyết rơi tỷ lệ rộng 16:9 (tự căn giữa đẹp trên cả điện thoại) -->
+    <div id="villageDecor" class="absolute inset-x-0 bottom-0 h-[34%] sm:h-[38%] z-[2] pointer-events-none">
+      <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+        <defs>
+          <radialGradient id="streetLampHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72" />
+            <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="snowGroundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.08" />
+          </linearGradient>
+        </defs>
+        <!-- Đồi tuyết xa trải rộng 16:9 -->
+        <path d="M0,255 Q260,195 540,242 T1060,226 T1440,240 L1440,340 L0,340 Z" fill="#0d1b36" opacity="0.88" />
+        <!-- Rừng thông bóng mờ 2 bên -->
+        <g fill="#081226" opacity="0.85">
+          <polygon points="180,258 205,198 230,258" />
+          <polygon points="222,262 242,216 262,262" />
+          <polygon points="1180,255 1205,195 1230,255" />
+          <polygon points="1225,260 1246,214 1267,260" />
         </g>
-
-        <!-- Cozy Village Rooftops Left -->
-        <g>
-          <rect x="210" y="340" width="95" height="80" fill="#0d182b" />
-          <polygon points="200,342 257,292 315,342" fill="#162642" />
-          <path d="M200,342 L257,292 L315,342" stroke="#e0f2fe" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85" />
-          <!-- Warm glowing windows -->
-          <rect x="228" y="358" width="18" height="20" rx="2" fill="#fbbf24" opacity="0.9" />
-          <rect x="264" y="358" width="18" height="20" rx="2" fill="#fcd34d" opacity="0.82" />
-
-          <rect x="315" y="355" width="76" height="65" fill="#0b1526" />
-          <polygon points="308,356 353,318 398,356" fill="#13223b" />
-          <path d="M308,356 L353,318 L398,356" stroke="#dbeafe" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.8" />
-          <rect x="342" y="372" width="18" height="22" rx="2" fill="#f59e0b" opacity="0.85" />
+        <!-- Nhà gỗ silhouette 2 bên khung hình -->
+        <g fill="#091328" opacity="0.94">
+          <polygon points="48,250 104,195 160,250" />
+          <rect x="60" y="250" width="88" height="62" />
+          <polygon points="285,258 332,212 379,258" />
+          <rect x="295" y="258" width="74" height="54" />
+          <polygon points="1055,256 1105,208 1155,256" />
+          <rect x="1066" y="256" width="78" height="56" />
+          <polygon points="1275,248 1334,190 1393,248" />
+          <rect x="1288" y="248" width="92" height="66" />
         </g>
-
-        <!-- Cozy Village Rooftops Right -->
-        <g>
-          <rect x="1080" y="348" width="92" height="72" fill="#0d182b" />
-          <polygon points="1070,350 1126,304 1182,350" fill="#162642" />
-          <path d="M1070,350 L1126,304 L1182,350" stroke="#e0f2fe" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85" />
-          <rect x="1102" y="366" width="16" height="20" rx="2" fill="#fcd34d" opacity="0.9" />
-          <rect x="1134" y="366" width="16" height="20" rx="2" fill="#fbbf24" opacity="0.78" />
+        <!-- Cửa sổ đèn vàng ấm -->
+        <g fill="#fde047" opacity="0.82">
+          <rect x="78" y="264" width="15" height="17" rx="2" />
+          <rect x="112" y="264" width="15" height="17" rx="2" />
+          <rect x="312" y="270" width="13" height="15" rx="2" />
+          <rect x="339" y="270" width="13" height="15" rx="2" />
+          <rect x="1084" y="268" width="13" height="15" rx="2" />
+          <rect x="1113" y="268" width="13" height="15" rx="2" />
+          <rect x="1306" y="262" width="16" height="18" rx="2" />
+          <rect x="1342" y="262" width="16" height="18" rx="2" />
         </g>
+        <!-- Hai cột đèn đường phát sáng cân đối 2 bên -->
+        <circle cx="445" cy="175" r="78" fill="url(#streetLampHalo)" />
+        <rect x="443" y="175" width="4" height="106" fill="#1e293b" />
+        <circle cx="445" cy="175" r="7" fill="#fef9c3" />
 
-        <!-- Vintage Glowing Streetlamp (Right-of-center) -->
-        <g transform="translate(1015, 225)">
-          <circle cx="0" cy="0" r="145" fill="url(#lampHaloGrad)" class="lamp-glow" />
-          <!-- Pole -->
-          <rect x="-3.5" y="18" width="7" height="210" rx="3" fill="#09101f" />
-          <path d="M-12,225 L12,225 L7,208 L-7,208 Z" fill="#09101f" />
-          <!-- Lantern head -->
-          <polygon points="-13,18 13,18 17,-4 -17,-4" fill="#fef08a" opacity="0.95" />
-          <polygon points="-20,-4 20,-4 0,-18" fill="#09101f" />
-          <rect x="-15" y="17" width="30" height="4" rx="2" fill="#09101f" />
-        </g>
-      </g>
+        <circle cx="995" cy="170" r="82" fill="url(#streetLampHalo)" />
+        <rect x="993" y="170" width="4" height="110" fill="#1e293b" />
+        <circle cx="995" cy="170" r="7" fill="#fef9c3" />
 
-      <!-- Soft Snowy Ground Bank -->
-      <path id="svgGround" d="M0,458 Q360,418 720,446 T1440,432 L1440,540 L0,540 Z" fill="url(#snowGroundGrad)" />
-      <path id="svgGroundHighlight" d="M0,482 Q420,450 860,478 T1440,464 L1440,540 L0,540 Z" fill="#eff6ff" opacity="0.55" />
-    </svg>
-
-    <!-- ================= TOP FESTIVE FAIRY LIGHTS ================= -->
-    <svg id="fairyLightsSvg" class="absolute top-0 inset-x-0 w-full h-24 z-[4] pointer-events-none" viewBox="0 0 1200 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Curved Wire -->
-      <path d="M-10,12 Q300,72 600,26 T1210,16" fill="none" stroke="rgba(226,232,240,0.42)" stroke-width="2" />
-      <g id="fairyBulbsGroup"></g>
-    </svg>
-
-    <!-- ================= FALLING SNOW CANVAS ================= -->
-    <canvas id="snowCanvas" class="absolute inset-0 w-full h-full z-[5] pointer-events-none"></canvas>
-
-    <!-- ================= CENTERPIECE: NAME CHRISTMAS TREE ================= -->
-    <main id="treeStage" class="relative z-[10] w-full h-full flex flex-col items-center justify-center px-4 pt-12 pb-10 pointer-events-none">
-      <div id="treeWrapper" class="flex flex-col items-center justify-center max-w-full">
-
-        <!-- Glowing Golden Star -->
-        <div id="treeStar" class="mb-1.5 star-halo">
-          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="starGrad" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fef9c3" />
-                <stop offset="48%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#d97706" />
-              </linearGradient>
-            </defs>
-            <path d="M32 4L39.6 21.8L59 23.6L44.2 36.2L48.6 55.2L32 45.2L15.4 55.2L19.8 36.2L5 23.6L24.4 21.8L32 4Z"
-                  fill="url(#starGrad)" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round" />
-            <circle cx="32" cy="31" r="6" fill="#ffffff" opacity="0.45" />
-          </svg>
-        </div>
-
-        <!-- Tree Text Rows Container -->
-        <div id="treeRows" class="flex flex-col items-center justify-center"></div>
-
-        <!-- Trunk + Gifts + Snowman Base -->
-        <div id="treeBase" class="relative flex items-end justify-center mt-1.5 gap-3 sm:gap-5">
-
-          <!-- Left Gift Boxes (toggleable) -->
-          <div id="decorLeft" class="flex items-end gap-1.5 transition-all duration-300">
-            <!-- Red & Gold Gift -->
-            <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-lg">
-              <rect x="6" y="18" width="36" height="26" rx="4" fill="#dc2626" />
-              <rect x="4" y="13" width="40" height="8" rx="3" fill="#ef4444" />
-              <rect x="21" y="13" width="6" height="31" fill="#fbbf24" />
-              <rect x="6" y="27" width="36" height="5" fill="#fbbf24" />
-              <path d="M24 13C24 13 15 4 12 8C9 12 18 14 24 13Z" fill="#fcd34d" />
-              <path d="M24 13C24 13 33 4 36 8C39 12 30 14 24 13Z" fill="#fcd34d" />
-            </svg>
-            <!-- Small Green Gift -->
-            <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
-              <rect x="5" y="14" width="30" height="22" rx="3.5" fill="#059669" />
-              <rect x="3" y="10" width="34" height="7" rx="2.5" fill="#10b981" />
-              <rect x="17.5" y="10" width="5" height="26" fill="#f43f5e" />
-              <path d="M20 10C20 10 13 3 11 6C9 9 16 11 20 10Z" fill="#fb7185" />
-              <path d="M20 10C20 10 27 3 29 6C31 9 24 11 20 10Z" fill="#fb7185" />
-            </svg>
-          </div>
-
-          <!-- Wooden Trunk -->
-          <div id="treeTrunk" class="w-8 sm:w-10 h-10 sm:h-12 rounded-b-lg rounded-t-sm shadow-xl border border-amber-950/60"
-               style="background: linear-gradient(90deg, #5c3317 0%, #8b4c24 38%, #6d3b1b 75%, #4a2610 100%);">
-          </div>
-
-          <!-- Right Cute Mini Snowman (toggleable) -->
-          <div id="decorRight" class="flex items-end transition-all duration-300">
-            <svg width="46" height="52" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-lg">
-              <!-- Body -->
-              <circle cx="32" cy="51" r="17" fill="#f8fafc" />
-              <circle cx="32" cy="51" r="17" fill="url(#snowShade)" opacity="0.25" />
-              <!-- Head -->
-              <circle cx="32" cy="27" r="12" fill="#ffffff" />
-              <!-- Top Hat -->
-              <rect x="20" y="14" width="24" height="3.5" rx="1.75" fill="#1e293b" />
-              <rect x="24" y="4" width="16" height="11" rx="2" fill="#0f172a" />
-              <rect x="24" y="11.5" width="16" height="2.5" fill="#dc2626" />
-              <!-- Eyes -->
-              <circle cx="28" cy="25" r="1.7" fill="#0f172a" />
-              <circle cx="36" cy="25" r="1.7" fill="#0f172a" />
-              <!-- Carrot Nose -->
-              <polygon points="32,27 42,29.5 32,31" fill="#f97316" />
-              <!-- Smile -->
-              <path d="M28 32.5 Q32 35.5 36 32.5" stroke="#334155" stroke-width="1.5" stroke-linecap="round" fill="none" />
-              <!-- Red Scarf -->
-              <rect x="21" y="35" width="22" height="5.5" rx="2.75" fill="#dc2626" />
-              <path d="M36 39 L41 39 L43 50 L37 49 Z" fill="#ef4444" />
-              <!-- Buttons -->
-              <circle cx="32" cy="46" r="1.8" fill="#1e293b" />
-              <circle cx="32" cy="53" r="1.8" fill="#1e293b" />
-              <!-- Twig Arms -->
-              <path d="M16 46 L7 39" stroke="#78350f" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M48 46 L57 39" stroke="#78350f" stroke-width="2.2" stroke-linecap="round" />
-              <defs>
-                <radialGradient id="snowShade" cx="35%" cy="30%" r="65%">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-                  <stop offset="100%" stop-color="#60a5fa" stop-opacity="1" />
-                </radialGradient>
-              </defs>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Optional Festive Caption -->
-        <p id="captionDisplay" class="mt-3 text-base sm:text-xl font-semibold tracking-wide text-amber-100 text-center"
-           style="text-shadow: 0 2px 10px rgba(0,0,0,0.85), 0 0 18px rgba(251,191,36,0.45);">
-          Merry Christmas ✨
-        </p>
-      </div>
-    </main>
-
-    <!-- ================= FLOATING MUSIC BUTTON ================= -->
-    <button id="floatingMusicBtn"
-            class="fixed top-4 left-4 z-[40] flex items-center gap-2.5 px-3.5 py-2.5 rounded-full glass-panel text-xs sm:text-sm font-semibold text-slate-100 hover:bg-slate-800/80 active:scale-95 transition-all cursor-pointer"
-            title="Bật/Tắt nhạc Giáng Sinh">
-      <span id="floatingDisc" class="w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-500 to-amber-300 flex items-center justify-center text-[11px] shadow-md shrink-0">🎵</span>
-      <span id="floatingMusicText" class="hidden sm:inline max-w-[140px] truncate">Bật nhạc Noel</span>
-      <span class="flex items-end gap-[2px] h-3.5">
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
-      </span>
-    </button>
-
-    <!-- Hidden Audio Element for user uploaded music -->
-    <audio id="customAudio" loop preload="none"></audio>
-
-    <!-- ================= FLOATING TOGGLE BUTTON ================= -->
-    <button id="toggleDrawerBtn"
-            class="fixed top-4 right-4 z-[40] flex items-center gap-2 px-3.5 py-2.5 rounded-full glass-panel text-xs sm:text-sm font-semibold text-slate-100 hover:bg-slate-800/80 active:scale-95 transition-all cursor-pointer"
-            title="Ẩn/Hiện bảng điều khiển">
-      <svg id="toggleIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" y1="21" x2="4" y2="14"></line>
-        <line x1="4" y1="10" x2="4" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="12"></line>
-        <line x1="12" y1="8" x2="12" y2="3"></line>
-        <line x1="20" y1="21" x2="20" y2="16"></line>
-        <line x1="20" y1="12" x2="20" y2="3"></line>
-        <line x1="1" y1="14" x2="7" y2="14"></line>
-        <line x1="9" y1="8" x2="15" y2="8"></line>
-        <line x1="17" y1="16" x2="23" y2="16"></line>
+        <!-- Mặt đất tuyết phủ -->
+        <path d="M0,282 Q360,256 720,278 T1440,268 L1440,340 L0,340 Z" fill="url(#snowGroundGrad)" />
       </svg>
-      <span id="toggleBtnText">Ẩn điều khiển</span>
+    </div>
+
+    <!-- Dây đèn Giáng Sinh trải rộng phía trên -->
+    <div id="fairyLightsLayer" class="absolute inset-x-0 top-14 sm:top-16 z-[6] pointer-events-none">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none" class="w-full h-12 sm:h-14 overflow-visible">
+        <path d="M-20,10 Q240,54 480,22 T960,24 T1460,12" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+        <g id="fairyBulbsGroup"></g>
+      </svg>
+    </div>
+
+    <!-- Canvas tuyết rơi động -->
+    <canvas id="snowCanvas" class="absolute inset-0 w-full h-full z-[8] pointer-events-none"></canvas>
+
+    <!-- ===================== THANH TIÊU ĐỀ & NHẠC PHÍA TRÊN ===================== -->
+    <header class="ig-hud-hideable desktop-shift relative z-20 px-4 sm:px-6 pt-3 sm:pt-4 pb-2 transition-opacity duration-300">
+      <!-- Hàng tài khoản + nút thao tác nhanh -->
+      <div class="flex items-center justify-between gap-2 max-w-[1440px] mx-auto">
+        <!-- Bên trái: Avatar + Tên tài khoản + Nhạc -->
+        <div class="flex items-center gap-2.5 min-w-0 bg-black/30 backdrop-blur-md border border-white/10 rounded-full pl-1.5 pr-3.5 py-1">
+          <div class="ig-avatar-ring w-9 h-9 rounded-full shrink-0">
+            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-sm font-bold border-2 border-slate-950">
+              🎄
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="igHandleDisplay" class="text-[13px] font-bold text-white truncate drop-shadow">dolinhdan</span>
+              <span class="hidden sm:inline text-[11px] text-emerald-300/80 shrink-0">• Giáng Sinh An Lành</span>
+            </div>
+            <!-- Nút nhạc -->
+            <button id="igMusicPill" type="button" class="mt-0.5 flex items-center gap-1.5 max-w-[175px] sm:max-w-[260px] text-left group">
+              <span id="igEqBars" class="flex items-end gap-[2px] h-3 shrink-0">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </span>
+              <span id="igMusicTitle" class="text-[11px] font-medium text-white/90 truncate group-hover:text-emerald-300 transition">
+                ♫ Jingle Bells • Chạm để phát
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bên phải: Nút thao tác nhanh (kích thước chuẩn chạm cho cả mobile & PC) -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnQuickSave" type="button" title="Tải ảnh PNG"
+            class="h-10 px-3 sm:px-3.5 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center gap-1.5 text-white text-xs font-semibold transition active:scale-95">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span class="hidden sm:inline">Tải ảnh</span>
+          </button>
+          <button id="btnCleanView" type="button" title="Ẩn giao diện để chụp ảnh"
+            class="w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </button>
+          <button id="btnOpenEditor" type="button" title="Mở/Đóng bảng tùy chỉnh"
+            class="h-10 px-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center gap-1.5 text-xs font-bold shadow-lg transition active:scale-95">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <span class="hidden sm:inline">Tùy chỉnh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Nút thoát chế độ Clean View (chỉ hiện khi đang ẩn UI) -->
+    <button id="btnExitClean" type="button"
+      class="hidden fixed top-4 right-4 z-50 px-4 py-2.5 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/20 text-xs font-semibold text-white shadow-xl transition">
+      👁️ Hiện lại nút
     </button>
 
-    <!-- ================= GLASSMORPHIC CONTROL DRAWER ================= -->
-    <aside id="controlDrawer"
-           class="fixed z-[30] right-4 top-16 bottom-4 w-[330px] max-w-[calc(100vw-2rem)] md:top-16 md:bottom-4 max-md:inset-x-3 max-md:top-auto max-md:bottom-3 max-md:w-auto max-md:max-h-[56dvh] glass-panel rounded-2xl flex flex-col overflow-hidden transition-all duration-300">
-
-      <!-- Drawer Header -->
-      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2">
-          <span class="text-lg">🎄</span>
-          <h1 class="text-sm font-bold tracking-tight text-white">Cây Thông Tên Giáng Sinh</h1>
-        </div>
-        <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-medium border border-emerald-400/20">Noel 2026</span>
+    <!-- ===================== KHU VỰC CÂY THÔNG + QUÀ Ở GIỮA ===================== -->
+    <section id="treeInteractiveZone" class="desktop-shift relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-8 pb-2 overflow-hidden">
+      <!-- Ngôi sao trên đỉnh -->
+      <div id="starTopper" class="star-halo mb-1 select-none pointer-events-none">
+        <svg width="46" height="46" viewBox="0 0 64 64" class="w-10 h-10 sm:w-12 sm:h-12">
+          <defs>
+            <linearGradient id="starGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="50%" stop-color="#facc15" />
+              <stop offset="100%" stop-color="#ea580c" />
+            </linearGradient>
+          </defs>
+          <path d="M32 4 L39.8 21.8 L59 23.6 L44.4 36.2 L48.8 55 L32 45 L15.2 55 L19.6 36.2 L5 23.6 L24.2 21.8 Z"
+                fill="url(#starGoldGrad)" stroke="#fef08a" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
       </div>
 
-      <!-- Scrollable Controls -->
-      <div class="p-4 space-y-4 overflow-y-auto drawer-scroll flex-1 text-xs">
+      <!-- Các tầng chữ tạo thành tán cây thông -->
+      <div id="treeRowsContainer" class="flex flex-col items-center justify-center max-w-full"></div>
 
-        <!-- 1. Name Input -->
-        <div>
-          <label for="nameInput" class="block text-slate-300 font-semibold mb-1.5">Nhập tên của bạn</label>
-          <input id="nameInput" type="text" value="Đỗ Linh Đan" maxlength="36" placeholder="Ví dụ: Nguyễn Thu Hằng"
-                 class="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/25 transition" />
+      <!-- Thân cây -->
+      <div id="treeTrunk" class="mt-1.5 w-7 h-8 sm:w-9 sm:h-10 rounded-b-lg rounded-t-sm shadow-lg relative overflow-hidden shrink-0"
+           style="background: linear-gradient(90deg, #5c2e14 0%, #8c4a22 45%, #4a230e 100%); border: 1px solid rgba(255,220,180,0.18);">
+        <div class="absolute inset-y-1 left-2 w-1 bg-amber-200/15 rounded-full"></div>
+      </div>
+
+      <!-- Khu vực quà Giáng Sinh tùy chọn dưới gốc cây -->
+      <div id="giftsStageContainer" class="relative z-20 -mt-2 flex flex-wrap items-end justify-center gap-1.5 sm:gap-2.5 max-w-[96%] sm:max-w-[720px] min-h-[54px] px-2"></div>
+
+      <!-- Dòng chúc nhỏ dưới chân cây -->
+      <p id="captionDisplay" class="mt-2 text-xs sm:text-sm font-semibold tracking-wider text-amber-200/90 drop-shadow text-center">
+        Merry Christmas ✨
+      </p>
+    </section>
+
+    <!-- ===================== THANH CÔNG CỤ NHANH DƯỚI ĐÁY ===================== -->
+    <footer class="ig-hud-hideable desktop-shift safe-bottom relative z-20 px-3 sm:px-6 pt-2 bg-gradient-to-t from-black/75 via-black/30 to-transparent transition-opacity duration-300">
+      <div class="max-w-2xl mx-auto">
+        <!-- Hàng 1: Chọn nhanh Phông chữ + Nút A đổi hộp chữ -->
+        <div class="flex items-center justify-center gap-1.5 mb-2.5">
+          <button id="btnCycleTextBox" type="button" title="Đổi nền chữ"
+            class="shrink-0 w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-xs font-extrabold text-white transition active:scale-90">
+            <span id="textBoxBadge">A</span>
+          </button>
+          <div id="quickFontBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
         </div>
 
-        <!-- 2. Caption Input -->
+        <!-- Hàng 2: Chấm màu nhanh + Lối tắt Quà & Nhạc & Thả tim -->
+        <div class="flex items-center justify-between sm:justify-center sm:gap-5 gap-2">
+          <div id="quickColorBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnJumpGifts" type="button"
+              class="h-9 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-semibold text-white flex items-center gap-1 transition active:scale-95">
+              🎁 <span id="giftCountBadge">4</span>
+            </button>
+            <button id="btnJumpMusic" type="button"
+              class="h-9 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-semibold text-white flex items-center gap-1 transition active:scale-95">
+              🎵 <span class="hidden sm:inline">Nhạc</span>
+            </button>
+            <button id="btnIgHeart" type="button" title="Thả tim"
+              class="w-9 h-9 rounded-full bg-rose-500/25 hover:bg-rose-500/45 border border-rose-400/40 flex items-center justify-center text-sm transition active:scale-90">
+              ❤️
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================== BẢNG TÙY CHỈNH NỔI (PHẢI TRÊN PC / TRƯỢT DƯỚI TRÊN MOBILE) ===================== -->
+  <aside id="editorDrawer"
+    class="glass-panel fixed bottom-0 inset-x-0 md:inset-x-auto md:top-4 md:right-4 md:bottom-4 z-40 w-full md:w-[372px] max-h-[78dvh] md:max-h-none rounded-t-3xl md:rounded-3xl flex flex-col transition-all duration-300 ease-out">
+
+    <!-- Thanh gờ kéo chỉ hiện trên điện thoại -->
+    <div class="flex justify-center pt-2.5 pb-1 md:hidden shrink-0">
+      <div class="w-11 h-1.5 rounded-full bg-white/25"></div>
+    </div>
+
+    <!-- Tiêu đề -->
+    <div class="flex items-center justify-between px-5 pt-2 md:pt-4 pb-3 border-b border-white/10 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🎄</span>
         <div>
-          <label for="captionInput" class="block text-slate-300 font-semibold mb-1.5">Lời chúc dưới cây (tùy chọn)</label>
-          <input id="captionInput" type="text" value="Merry Christmas ✨" maxlength="48" placeholder="Để trống nếu không muốn hiện"
-                 class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/25 transition" />
+          <h1 class="text-sm font-bold text-white leading-tight">Studio Cây Thông Noel</h1>
+          <p class="text-[11px] text-slate-400">Chạm đúp thả tim • Bấm quà để mở hiệu ứng</p>
+        </div>
+      </div>
+      <button id="btnCloseEditor" type="button" title="Đóng bảng tùy chỉnh"
+        class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition">
+        ✕
+      </button>
+    </div>
+
+    <!-- Thanh chuyển Tab cho gọn gàng -->
+    <div class="grid grid-cols-4 gap-1 p-2 mx-4 mt-3 rounded-xl bg-white/5 border border-white/10 shrink-0 text-[11px] font-semibold">
+      <button data-tab="text" class="tab-btn py-1.5 rounded-lg bg-emerald-500 text-slate-950 transition">✏️ Tên</button>
+      <button data-tab="gifts" class="tab-btn py-1.5 rounded-lg text-slate-300 hover:bg-white/10 transition">🎁 Quà</button>
+      <button data-tab="music" class="tab-btn py-1.5 rounded-lg text-slate-300 hover:bg-white/10 transition">🎵 Nhạc</button>
+      <button data-tab="scene" class="tab-btn py-1.5 rounded-lg text-slate-300 hover:bg-white/10 transition">✨ Nền</button>
+    </div>
+
+    <!-- Nội dung cuộn của các tab -->
+    <div class="drawer-scroll flex-1 overflow-y-auto px-5 py-4 space-y-5">
+
+      <!-- ==================== TAB 1: TÊN & PHONG CÁCH CHỮ ==================== -->
+      <div id="tab-text" class="tab-panel space-y-4">
+        <div>
+          <label for="nameInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Nhập tên tạo cây thông</label>
+          <input id="nameInput" type="text" value="Đỗ Linh Đan" maxlength="32" placeholder="Ví dụ: Nguyễn Thu Hằng..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 focus:border-emerald-400 focus:bg-white/15 outline-none text-sm font-semibold text-white placeholder-slate-400 transition" />
         </div>
 
-        <!-- 3. Tree Algorithm Mode -->
         <div>
-          <span class="block text-slate-300 font-semibold mb-1.5">Kiểu xếp cây thông</span>
+          <label for="captionInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Lời chúc dưới cây</label>
+          <input id="captionInput" type="text" value="Merry Christmas ✨" maxlength="36"
+            class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/10 focus:border-emerald-400 outline-none text-xs text-white" />
+        </div>
+
+        <!-- Kiểu xếp xuôi / ngược -->
+        <div>
+          <span class="block text-xs font-semibold text-slate-300 mb-1.5">Kiểu xếp tầng chữ</span>
           <div class="grid grid-cols-2 gap-2">
-            <button data-mode="forward" class="mode-btn px-2.5 py-2 rounded-xl font-semibold border transition cursor-pointer bg-emerald-500/25 border-emerald-400 text-emerald-200">
+            <button data-dir="forward" class="dir-btn py-2 px-3 rounded-xl text-xs font-semibold border border-emerald-400 bg-emerald-500/20 text-emerald-200 transition">
               Xuôi (Họ → Tên)
             </button>
-            <button data-mode="reverse" class="mode-btn px-2.5 py-2 rounded-xl font-semibold border transition cursor-pointer bg-white/5 border-white/10 text-slate-300 hover:bg-white/10">
+            <button data-dir="reverse" class="dir-btn py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition">
               Ngược (Tên → Họ)
             </button>
           </div>
         </div>
 
-        <!-- 4. Color Themes -->
+        <!-- Chủ đề màu chữ -->
         <div>
-          <span class="block text-slate-300 font-semibold mb-1.5">Màu sắc cây thông</span>
-          <div class="grid grid-cols-2 gap-2">
-            <button data-theme="neon" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border transition cursor-pointer bg-emerald-500/25 border-emerald-400 text-white">
-              <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0"></span>
-              <span class="truncate font-medium">Xanh Thông Neon</span>
-            </button>
-            <button data-theme="gold" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border transition cursor-pointer bg-white/5 border-white/10 text-slate-300 hover:bg-white/10">
-              <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] shrink-0"></span>
-              <span class="truncate font-medium">Vàng Ấm Áp</span>
-            </button>
-            <button data-theme="lights" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border transition cursor-pointer bg-white/5 border-white/10 text-slate-300 hover:bg-white/10">
-              <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-rose-500 via-amber-300 to-cyan-400 shrink-0"></span>
-              <span class="truncate font-medium">Đèn Nhấp Nháy</span>
-            </button>
-            <button data-theme="frost" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border transition cursor-pointer bg-white/5 border-white/10 text-slate-300 hover:bg-white/10">
-              <span class="w-3 h-3 rounded-full bg-cyan-200 shadow-[0_0_8px_#67e8f9] shrink-0"></span>
-              <span class="truncate font-medium">Băng Tuyết</span>
-            </button>
-          </div>
+          <span class="block text-xs font-semibold text-slate-300 mb-2">Màu sắc cây thông</span>
+          <div id="drawerColorGrid" class="grid grid-cols-3 gap-2"></div>
         </div>
 
-        <!-- 5. Font Selector -->
-        <div>
-          <label for="fontSelect" class="block text-slate-300 font-semibold mb-1.5">Phông chữ (hỗ trợ Tiếng Việt)</label>
-          <select id="fontSelect" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400 cursor-pointer">
-            <option value="'Be Vietnam Pro', sans-serif">Be Vietnam Pro (Hiện đại)</option>
-            <option value="'Baloo 2', cursive">Baloo 2 (Tròn dễ thương)</option>
-            <option value="'Dancing Script', cursive">Dancing Script (Thư pháp mềm)</option>
-            <option value="'Playfair Display', serif">Playfair Display (Cổ điển sang trọng)</option>
-            <option value="'JetBrains Mono', monospace">JetBrains Mono (Lập trình sắc nét)</option>
-          </select>
-        </div>
-
-        <!-- 6. Sliders: Font Size & Glow -->
-        <div class="grid grid-cols-2 gap-3">
+        <!-- Thanh trượt Cỡ chữ & Phát sáng -->
+        <div class="space-y-3 pt-1">
           <div>
-            <div class="flex justify-between text-slate-300 mb-1">
-              <span class="font-semibold">Cỡ chữ</span>
-              <span id="fontSizeVal" class="text-emerald-300 font-mono">28px</span>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300 font-medium">Cỡ chữ tán cây</span>
+              <span id="fontSizeVal" class="text-emerald-300 font-bold">28px</span>
             </div>
-            <input id="fontSizeSlider" type="range" min="16" max="44" value="28" />
+            <input id="fontSizeRange" type="range" min="16" max="44" value="28" />
           </div>
           <div>
-            <div class="flex justify-between text-slate-300 mb-1">
-              <span class="font-semibold">Độ phát sáng</span>
-              <span id="glowVal" class="text-emerald-300 font-mono">100%</span>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300 font-medium">Độ phát sáng (Glow)</span>
+              <span id="glowVal" class="text-emerald-300 font-bold">100%</span>
             </div>
-            <input id="glowSlider" type="range" min="0" max="180" value="100" />
+            <input id="glowRange" type="range" min="0" max="180" value="100" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: TÙY CHỌN QUÀ GIÁNG SINH ==================== -->
+      <div id="tab-gifts" class="tab-panel hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xs font-bold text-white">Chọn quà đặt dưới gốc cây</h2>
+            <p class="text-[11px] text-slate-400">Chạm từng món để thêm hoặc bỏ (8 loại)</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnGiftsAll" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 text-[11px] font-semibold transition">Tất cả</button>
+            <button id="btnGiftsRandom" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 text-[11px] font-semibold transition">Ngẫu nhiên</button>
+            <button id="btnGiftsClear" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 text-[11px] font-semibold transition">Ẩn hết</button>
           </div>
         </div>
 
-        <!-- 7. Scene Presets + Custom Photo -->
+        <!-- Lưới 8 loại quà tùy chọn -->
+        <div id="giftPickerGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+        <!-- Thanh chỉnh kích thước quà -->
+        <div class="pt-1">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300 font-medium">Kích thước quà</span>
+            <span id="giftScaleVal" class="text-emerald-300 font-bold">100%</span>
+          </div>
+          <input id="giftScaleRange" type="range" min="70" max="135" value="100" />
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: 6 BÀI NHẠC + TỰ TẢI NHẠC ==================== -->
+      <div id="tab-music" class="tab-panel hidden space-y-4">
+        <!-- Nút Play/Pause lớn -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-cyan-500/20 border border-emerald-400/25 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Đang chọn</p>
+            <p id="drawerNowPlaying" class="text-sm font-bold text-white truncate">Jingle Bells</p>
+          </div>
+          <button id="btnTogglePlay" type="button"
+            class="shrink-0 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-lg transition active:scale-95">
+            ▶ Phát nhạc
+          </button>
+        </div>
+
+        <!-- Danh sách 6 bản nhạc Giáng Sinh tích hợp sẵn -->
         <div>
-          <span class="block text-slate-300 font-semibold mb-1.5">Khung cảnh nền</span>
-          <div class="grid grid-cols-3 gap-1.5 mb-2">
-            <button data-scene="village" class="scene-btn px-2 py-2 rounded-xl font-medium border transition cursor-pointer bg-amber-500/20 border-amber-400 text-amber-200 text-[11px]">
-              Phố đèn vàng
-            </button>
-            <button data-scene="aurora" class="scene-btn px-2 py-2 rounded-xl font-medium border transition cursor-pointer bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 text-[11px]">
-              Cực quang
-            </button>
-            <button data-scene="minimal" class="scene-btn px-2 py-2 rounded-xl font-medium border transition cursor-pointer bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 text-[11px]">
-              Đêm tối giản
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <label for="bgUpload" class="flex-1 text-center px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-dashed border-white/25 text-slate-200 font-medium cursor-pointer transition">
-              📷 Tải ảnh nền từ máy
-            </label>
-            <input id="bgUpload" type="file" accept="image/*" class="hidden" />
-            <button id="clearCustomBgBtn" class="hidden px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 font-medium cursor-pointer transition" title="Xóa ảnh nền">
-              Xóa
-            </button>
-          </div>
-
-          <!-- Dark Overlay Slider -->
-          <div class="mt-2.5">
-            <div class="flex justify-between text-slate-300 mb-1">
-              <span class="font-medium">Làm tối nền (giúp chữ nổi bật)</span>
-              <span id="overlayVal" class="text-emerald-300 font-mono">32%</span>
-            </div>
-            <input id="overlaySlider" type="range" min="0" max="85" value="32" />
-          </div>
+          <span class="block text-xs font-semibold text-slate-300 mb-2">6 bản hộp nhạc Giáng Sinh có sẵn</span>
+          <div id="musicTrackList" class="space-y-1.5"></div>
         </div>
 
-        <!-- 8. Quick Toggles -->
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <label class="flex items-center gap-2 cursor-pointer select-none">
-            <input id="snowToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-400 rounded cursor-pointer" />
-            <span class="text-slate-200 font-medium">❄️ Tuyết rơi</span>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer select-none">
-            <input id="decorToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-400 rounded cursor-pointer" />
-            <span class="text-slate-200 font-medium">🎁 Quà & Người tuyết</span>
-          </label>
-        </div>
-
-        <!-- 9. Christmas Music Player -->
-        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2.5">
+        <!-- Tự tải nhạc MP3 từ máy người dùng -->
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-slate-200 font-semibold">🎵 Nhạc Giáng Sinh</span>
-            <button id="musicPlayBtn"
-                    class="px-3 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-semibold transition cursor-pointer">
-              ▶ Phát nhạc
+            <span class="text-xs font-bold text-white">🎧 Nhạc riêng từ máy bạn</span>
+            <button id="btnClearCustomAudio" type="button" class="hidden text-[11px] font-semibold text-rose-400 hover:text-rose-300">
+              Xóa file
             </button>
           </div>
+          <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl border border-dashed border-emerald-400/50 bg-emerald-500/10 hover:bg-emerald-500/20 cursor-pointer text-xs font-semibold text-emerald-200 transition">
+            <span>📂 Chọn file nhạc (.mp3, .wav, .m4a)</span>
+            <input id="customAudioInput" type="file" accept="audio/*" class="hidden" />
+          </label>
+          <p id="customAudioName" class="text-[11px] text-slate-400 truncate">Chưa chọn file nào — chọn để phát ngay bài hát yêu thích của bạn.</p>
+        </div>
 
-          <select id="musicSourceSelect" class="w-full px-2.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400 cursor-pointer">
-            <option value="jingle">🔔 Jingle Bells (Hộp nhạc)</option>
-            <option value="wish">🎄 We Wish You a Merry Christmas</option>
-            <option value="silent">🌙 Silent Night (Đêm Thánh Vô Cùng)</option>
-            <option value="local">📂 Nhạc tự tải lên từ máy</option>
-          </select>
-
-          <div id="localMusicRow" class="flex items-center gap-2">
-            <label for="musicUpload" class="flex-1 text-center px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-dashed border-white/25 text-slate-200 font-medium cursor-pointer transition truncate">
-              <span id="localMusicLabel">🎧 Tải nhạc từ máy (.mp3 / .wav)</span>
-            </label>
-            <input id="musicUpload" type="file" accept="audio/*" class="hidden" />
-            <button id="clearLocalMusicBtn" class="hidden px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 font-medium cursor-pointer transition shrink-0" title="Xóa nhạc đã tải lên">
-              Xóa
-            </button>
+        <!-- Âm lượng -->
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300 font-medium">Âm lượng</span>
+            <span id="volumeVal" class="text-emerald-300 font-bold">75%</span>
           </div>
-
-          <div>
-            <div class="flex justify-between text-slate-300 mb-1">
-              <span class="font-medium">Âm lượng</span>
-              <span id="volumeVal" class="text-emerald-300 font-mono">55%</span>
-            </div>
-            <input id="volumeSlider" type="range" min="0" max="100" value="55" />
-          </div>
+          <input id="volumeRange" type="range" min="0" max="100" value="75" />
         </div>
       </div>
 
-      <!-- Drawer Footer Actions -->
-      <div class="p-3 border-t border-white/10 bg-black/25 grid grid-cols-2 gap-2 shrink-0">
-        <button id="replayBtn"
-                class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold active:scale-95 transition cursor-pointer">
-          <span>✨</span> Chạy lại hiệu ứng
+      <!-- ==================== TAB 4: KHUNG CẢNH & HIỆU ỨNG ==================== -->
+      <div id="tab-scene" class="tab-panel hidden space-y-4">
+        <div>
+          <span class="block text-xs font-semibold text-slate-300 mb-2">Khung cảnh có sẵn</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-bg="village" class="bg-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-emerald-400 bg-emerald-500/20 text-white transition">🏮 Phố Đêm Vàng</button>
+            <button data-bg="aurora" class="bg-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition">🌌 Cực Quang</button>
+            <button data-bg="rose" class="bg-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition">🌸 Đêm Hồng Noel</button>
+            <button data-bg="minimal" class="bg-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition">🌃 Đêm Tối Giản</button>
+          </div>
+        </div>
+
+        <!-- Tải ảnh nền từ máy -->
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">🖼️ Dùng ảnh nền từ máy</span>
+            <button id="btnClearBgImg" type="button" class="hidden text-[11px] font-semibold text-rose-400 hover:text-rose-300">Gỡ ảnh</button>
+          </div>
+          <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl border border-dashed border-sky-400/50 bg-sky-500/10 hover:bg-sky-500/20 cursor-pointer text-xs font-semibold text-sky-200 transition">
+            <span>📸 Chọn ảnh nền của bạn</span>
+            <input id="customBgInput" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Công tắc hiệu ứng -->
+        <div class="space-y-2.5">
+          <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+            <span class="text-xs font-semibold text-slate-200">❄️ Tuyết rơi lung linh</span>
+            <input id="toggleSnow" type="checkbox" checked class="w-4 h-4 accent-emerald-400" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+            <span class="text-xs font-semibold text-slate-200">💡 Dây đèn nhấp nháy phía trên</span>
+            <input id="toggleLights" type="checkbox" checked class="w-4 h-4 accent-emerald-400" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+            <span class="text-xs font-semibold text-slate-200">⭐ Ngôi sao trên đỉnh cây</span>
+            <input id="toggleStar" type="checkbox" checked class="w-4 h-4 accent-emerald-400" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chọn tỷ lệ xuất ảnh + Nút tải PNG ở đáy panel -->
+    <div class="p-4 safe-bottom border-t border-white/10 shrink-0 space-y-2.5">
+      <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold">
+        <button data-ratio="16:9" type="button" class="ratio-btn py-2 px-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-200 transition">
+          🖥️ Ngang 16:9 (PC)
         </button>
-        <button id="downloadBtn"
-                class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/25 active:scale-95 transition cursor-pointer">
-          <span>⬇️</span> Tải ảnh PNG
+        <button data-ratio="9:16" type="button" class="ratio-btn py-2 px-2.5 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition">
+          📱 Dọc 9:16 (Story)
         </button>
       </div>
-    </aside>
-
-    <!-- ================= TOAST NOTIFICATION ================= -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[50] px-4 py-2.5 rounded-full glass-panel text-xs sm:text-sm font-medium text-emerald-200 opacity-0 pointer-events-none transition-all duration-300">
-      Đã tải ảnh PNG thành công!
+      <button id="btnExportPNG" type="button"
+        class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+        <span id="exportBtnLabel">⬇️ Tải ảnh PNG 16:9 (1920×1080)</span>
+      </button>
     </div>
+  </aside>
+
+  <!-- Toast thông báo (thay cho alert) -->
+  <div id="toastBox"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-full bg-slate-900/95 border border-white/15 text-xs font-semibold text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-3">
   </div>
 
+  <!-- Audio element phát nhạc riêng người dùng tải lên -->
+  <audio id="customAudioEl" loop></audio>
+
   <script>
-    // ================= APPLICATION STATE =================
+    /*************************************************************************
+     * 1. CẤU HÌNH DỮ LIỆU: PHÔNG CHỮ, MÀU SẮC, 8 LOẠI QUÀ, 6 BÀI NHẠC
+     *************************************************************************/
+
+    const FONTS = [
+      { id: 'bubble',     label: 'Bubble',     css: "'Baloo 2', sans-serif",          canvas: "800 {size}px 'Baloo 2', sans-serif" },
+      { id: 'classic',    label: 'Classic',    css: "'Be Vietnam Pro', sans-serif",   canvas: "800 {size}px 'Be Vietnam Pro', sans-serif" },
+      { id: 'poster',     label: 'Poster',     css: "'Oswald', sans-serif",           canvas: "700 {size}px 'Oswald', sans-serif" },
+      { id: 'serif',      label: 'Elegant',    css: "'Playfair Display', serif",      canvas: "800 {size}px 'Playfair Display', serif" },
+      { id: 'script',     label: 'Script',     css: "'Dancing Script', cursive",      canvas: "700 {size}px 'Dancing Script', cursive" },
+      { id: 'typewriter', label: 'Mono',       css: "'JetBrains Mono', monospace",    canvas: "700 {size}px 'JetBrains Mono', monospace" }
+    ];
+
+    const COLOR_THEMES = [
+      { id: 'neon',    name: 'Xanh Thông',  dot: '#34d399', top: [167, 243, 208], bot: [16, 185, 129],  glow: 'rgba(52, 211, 153, 0.85)' },
+      { id: 'gold',    name: 'Vàng Ấm',     dot: '#fbbf24', top: [254, 249, 195], bot: [245, 158, 11],  glow: 'rgba(251, 191, 36, 0.85)' },
+      { id: 'rainbow', name: 'Đèn Nháy',    dot: 'conic-gradient(#f87171,#facc15,#4ade80,#38bdf8,#c084fc,#f87171)', isRainbow: true, glow: 'rgba(253, 224, 71, 0.8)' },
+      { id: 'ice',     name: 'Băng Tuyết',  dot: '#7dd3fc', top: [240, 249, 255], bot: [56, 189, 248],  glow: 'rgba(125, 211, 252, 0.9)' },
+      { id: 'pink',    name: 'Hồng Pastel', dot: '#f472b6', top: [252, 231, 243], bot: [236, 72, 153],  glow: 'rgba(244, 114, 182, 0.85)' },
+      { id: 'crimson', name: 'Đỏ Noel',     dot: '#fb7185', top: [254, 226, 226], bot: [225, 29, 72],   glow: 'rgba(244, 63, 94, 0.85)' }
+    ];
+
+    const ORNAMENT_PALETTE = ['#fde047', '#fb7185', '#4ade80', '#38bdf8', '#f472b6', '#fb923c', '#e879f9'];
+
+    const TEXT_BOX_MODES = [
+      { id: 'none',  cls: '',               badge: 'A',  label: 'Chữ trần' },
+      { id: 'glass', cls: 'tree-box-glass', badge: 'A▪', label: 'Nền kính tối' },
+      { id: 'frost', cls: 'tree-box-frost', badge: 'A▫', label: 'Nền trắng IG' },
+      { id: 'neon',  cls: 'tree-box-neon',  badge: 'A✦', label: 'Viền phát sáng' }
+    ];
+
+    /* ================= 8 LOẠI QUÀ GIÁNG SINH MINH HỌA (SVG + CANVAS) ================= */
+    const GIFT_CATALOG = [
+      {
+        id: 'red-box',
+        name: 'Hộp Đỏ Nơ Vàng',
+        emoji: '🎁',
+        svg: `<svg width="48" height="48" viewBox="0 0 64 64">
+          <rect x="10" y="24" width="44" height="34" rx="5" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+          <rect x="7" y="18" width="50" height="10" rx="3.5" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+          <rect x="27" y="18" width="10" height="40" fill="#facc15"/>
+          <rect x="10" y="36" width="44" height="8" fill="#facc15"/>
+          <path d="M32 18 C22 6 12 10 18 18 C22 18 28 18 32 18 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+          <path d="M32 18 C42 6 52 10 46 18 C42 18 36 18 32 18 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+          <circle cx="32" cy="18" r="4" fill="#eab308"/>
+        </svg>`
+      },
+      {
+        id: 'mint-box',
+        name: 'Hộp Xanh Nơ Hồng',
+        emoji: '🎀',
+        svg: `<svg width="46" height="50" viewBox="0 0 64 68">
+          <rect x="13" y="22" width="38" height="40" rx="5" fill="#10b981" stroke="#047857" stroke-width="2"/>
+          <circle cx="21" cy="34" r="2.5" fill="#a7f3d0"/><circle cx="43" cy="34" r="2.5" fill="#a7f3d0"/>
+          <circle cx="21" cy="50" r="2.5" fill="#a7f3d0"/><circle cx="43" cy="50" r="2.5" fill="#a7f3d0"/>
+          <rect x="10" y="16" width="44" height="9" rx="3" fill="#34d399" stroke="#047857" stroke-width="2"/>
+          <rect x="28" y="16" width="8" height="46" fill="#f472b6"/>
+          <path d="M32 16 C23 5 14 10 20 16 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.5"/>
+          <path d="M32 16 C41 5 50 10 44 16 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.5"/>
+          <circle cx="32" cy="16" r="3.5" fill="#ec4899"/>
+        </svg>`
+      },
+      {
+        id: 'gold-bag',
+        name: 'Túi Quà Vàng Kim',
+        emoji: '🛍️',
+        svg: `<svg width="46" height="50" viewBox="0 0 64 68">
+          <path d="M22 22 C22 10 42 10 42 22" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M12 22 L52 22 L56 60 C56 62 54 64 51 64 L13 64 C10 64 8 62 8 60 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          <path d="M12 22 L52 22 L50 30 L14 30 Z" fill="#fbbf24"/>
+          <path d="M32 36 L34.5 43 L42 43.5 L36 48 L38 55 L32 51 L26 55 L28 48 L22 43.5 L29.5 43 Z" fill="#fef9c3"/>
+        </svg>`
+      },
+      {
+        id: 'teddy',
+        name: 'Gấu Bông Noel',
+        emoji: '🧸',
+        svg: `<svg width="48" height="52" viewBox="0 0 64 68">
+          <circle cx="19" cy="21" r="7" fill="#92400e"/><circle cx="19" cy="21" r="3.5" fill="#d97706"/>
+          <circle cx="45" cy="21" r="7" fill="#92400e"/><circle cx="45" cy="21" r="3.5" fill="#d97706"/>
+          <ellipse cx="32" cy="50" rx="16" ry="15" fill="#b45309"/>
+          <ellipse cx="32" cy="51" rx="9" ry="9" fill="#fde68a"/>
+          <circle cx="32" cy="29" r="14" fill="#b45309"/>
+          <ellipse cx="32" cy="33" rx="6.5" ry="5" fill="#fde68a"/>
+          <circle cx="27" cy="27" r="2.2" fill="#1e293b"/><circle cx="37" cy="27" r="2.2" fill="#1e293b"/>
+          <ellipse cx="32" cy="31.5" rx="2.5" ry="1.8" fill="#1e293b"/>
+          <circle cx="18" cy="48" r="5.5" fill="#92400e"/><circle cx="46" cy="48" r="5.5" fill="#92400e"/>
+          <circle cx="22" cy="61" r="6" fill="#92400e"/><circle cx="42" cy="61" r="6" fill="#92400e"/>
+          <path d="M20 18 L34 4 L45 18 Z" fill="#dc2626"/>
+          <rect x="19" y="16" width="27" height="5" rx="2.5" fill="#ffffff"/>
+          <circle cx="34" cy="4" r="3.8" fill="#ffffff"/>
+          <rect x="21" y="40" width="22" height="5" rx="2.5" fill="#ef4444"/>
+        </svg>`
+      },
+      {
+        id: 'snowman',
+        name: 'Người Tuyết Nhí',
+        emoji: '⛄',
+        svg: `<svg width="48" height="52" viewBox="0 0 64 68">
+          <circle cx="32" cy="49" r="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="32" cy="27" r="11.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="22" y="8" width="20" height="10" rx="2" fill="#1e293b"/>
+          <rect x="17" y="16" width="30" height="3.5" rx="1.5" fill="#0f172a"/>
+          <rect x="22" y="14" width="20" height="2.5" fill="#ef4444"/>
+          <circle cx="28" cy="25" r="1.8" fill="#0f172a"/><circle cx="36" cy="25" r="1.8" fill="#0f172a"/>
+          <polygon points="32,27 42,29.5 32,31" fill="#f97316"/>
+          <rect x="21" y="36" width="22" height="5" rx="2.5" fill="#ef4444"/>
+          <rect x="36" y="39" width="5" height="10" rx="2" fill="#dc2626"/>
+          <circle cx="32" cy="47" r="2" fill="#1e293b"/><circle cx="32" cy="54" r="2" fill="#1e293b"/>
+        </svg>`
+      },
+      {
+        id: 'stocking',
+        name: 'Tất Noel & Kẹo',
+        emoji: '🧦',
+        svg: `<svg width="46" height="50" viewBox="0 0 64 68">
+          <path d="M40 24 L40 12 C40 6 49 6 49 12" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M40 24 L40 12 C40 6 49 6 49 12" fill="none" stroke="#ef4444" stroke-width="5.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <path d="M22 22 L44 22 L44 46 C44 55 37 62 26 62 L18 62 C11 62 8 56 10 50 C12 45 18 44 22 44 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+          <rect x="19" y="16" width="28" height="10" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="15" cy="54" r="6" fill="#fef08a" opacity="0.9"/>
+          <circle cx="33" cy="36" r="2.2" fill="#fef08a"/>
+        </svg>`
+      },
+      {
+        id: 'snowglobe',
+        name: 'Quả Cầu Tuyết',
+        emoji: '🔮',
+        svg: `<svg width="46" height="50" viewBox="0 0 64 68">
+          <circle cx="32" cy="31" r="22" fill="rgba(186,230,253,0.38)" stroke="#e0f2fe" stroke-width="2.2"/>
+          <polygon points="32,16 22,35 42,35" fill="#10b981"/>
+          <polygon points="32,23 20,42 44,42" fill="#059669"/>
+          <rect x="29.5" y="42" width="5" height="6" fill="#78350f"/>
+          <circle cx="32" cy="15" r="2.8" fill="#fde047"/>
+          <circle cx="20" cy="24" r="1.8" fill="#ffffff"/><circle cx="43" cy="22" r="1.8" fill="#ffffff"/>
+          <circle cx="24" cy="38" r="1.5" fill="#ffffff"/><circle cx="44" cy="36" r="1.5" fill="#ffffff"/>
+          <path d="M16 51 L48 51 L52 62 L12 62 Z" fill="#991b1b" stroke="#7f1d1d" stroke-width="1.5"/>
+          <rect x="20" y="54" width="24" height="4" rx="2" fill="#facc15"/>
+        </svg>`
+      },
+      {
+        id: 'gingerbread',
+        name: 'Bánh Gừng & Cacao',
+        emoji: '🍪',
+        svg: `<svg width="48" height="50" viewBox="0 0 68 68">
+          <circle cx="23" cy="24" r="9" fill="#b45309"/>
+          <rect x="11" y="33" width="24" height="7" rx="3.5" fill="#b45309"/>
+          <rect x="16" y="33" width="14" height="19" rx="5" fill="#b45309"/>
+          <rect x="15" y="48" width="6" height="12" rx="3" fill="#b45309"/>
+          <rect x="25" y="48" width="6" height="12" rx="3" fill="#b45309"/>
+          <circle cx="20" cy="22.5" r="1.5" fill="#ffffff"/><circle cx="26" cy="22.5" r="1.5" fill="#ffffff"/>
+          <path d="M20 27 Q23 30 26 27" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="23" cy="39" r="2" fill="#ef4444"/><circle cx="23" cy="45" r="2" fill="#22c55e"/>
+          <rect x="41" y="36" width="18" height="22" rx="3.5" fill="#e11d48" stroke="#9f1239" stroke-width="1.5"/>
+          <path d="M59 41 C65 41 65 52 59 52" fill="none" stroke="#e11d48" stroke-width="3"/>
+          <ellipse cx="50" cy="36" rx="9" ry="3" fill="#78350f"/>
+          <circle cx="47" cy="35" r="2.2" fill="#ffffff"/><circle cx="53" cy="35" r="2.2" fill="#ffffff"/>
+        </svg>`
+      }
+    ];
+
+    /* ================= 6 BẢN NHẠC GIÁNG SINH (WEB AUDIO MUSIC BOX) ================= */
+    const NOTE_FREQ = {
+      R: 0,
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77, C6: 1046.50
+    };
+
+    const BUILTIN_TRACKS = [
+      {
+        id: 'jingle',
+        title: 'Jingle Bells',
+        subtitle: 'Vui tươi • Hộp nhạc Noel',
+        bpm: 158,
+        notes: [
+          ['E5',1,'C4'],['E5',1],['E5',2,'G3'],
+          ['E5',1,'C4'],['E5',1],['E5',2,'G3'],
+          ['E5',1,'C4'],['G5',1],['C5',1.5,'E3'],['D5',0.5],['E5',4,'C4'],
+          ['F5',1,'F3'],['F5',1],['F5',1.5,'A3'],['F5',0.5],
+          ['F5',1,'C4'],['E5',1],['E5',1,'G3'],['E5',0.5],['E5',0.5],
+          ['E5',1,'D3'],['D5',1],['D5',1,'G3'],['E5',1],['D5',2,'G3'],['G5',2,'B3'],
+          ['E5',1,'C4'],['E5',1],['E5',2,'G3'],
+          ['E5',1,'C4'],['E5',1],['E5',2,'G3'],
+          ['E5',1,'C4'],['G5',1],['C5',1.5,'E3'],['D5',0.5],['E5',4,'C4'],
+          ['F5',1,'F3'],['F5',1],['F5',1.5,'A3'],['F5',0.5],
+          ['F5',1,'C4'],['E5',1],['E5',1,'G3'],['E5',0.5],['E5',0.5],
+          ['G5',1,'G3'],['G5',1],['F5',1,'B3'],['D5',1],['C5',4,'C4']
+        ]
+      },
+      {
+        id: 'wewish',
+        title: 'We Wish You a Merry Christmas',
+        subtitle: 'Rộn ràng • Lời chúc Giáng Sinh',
+        bpm: 146,
+        notes: [
+          ['G4',1],['C5',1,'C4'],['C5',0.5],['D5',0.5],['C5',0.5],['B4',0.5],['A4',1,'F3'],['A4',1],
+          ['A4',1],['D5',1,'D3'],['D5',0.5],['E5',0.5],['D5',0.5],['C5',0.5],['B4',1,'G3'],['G4',1],
+          ['G4',1],['E5',1,'E3'],['E5',0.5],['F5',0.5],['E5',0.5],['D5',0.5],['C5',1,'A3'],['A4',1],
+          ['G4',0.5],['G4',0.5],['A4',1,'F3'],['D5',1,'G3'],['B4',1],['C5',2,'C4'],
+          ['G4',1],['C5',1,'C4'],['C5',1],['C5',1],['B4',2,'G3'],
+          ['B4',1],['C5',1,'G3'],['B4',1],['A4',1],['G4',2,'G3'],
+          ['D5',1],['E5',1,'C4'],['D5',0.5],['C5',0.5],['G5',1,'E3'],['G4',1],
+          ['G4',0.5],['G4',0.5],['A4',1,'F3'],['D5',1,'G3'],['B4',1],['C5',3,'C4']
+        ]
+      },
+      {
+        id: 'silent',
+        title: 'Silent Night',
+        subtitle: 'Êm dịu • Đêm thánh vô cùng',
+        bpm: 94,
+        notes: [
+          ['G4',1.5,'C4'],['A4',0.5],['G4',1],['E4',3,'C4'],
+          ['G4',1.5,'C4'],['A4',0.5],['G4',1],['E4',3,'C4'],
+          ['D5',2,'G3'],['D5',1],['B4',3,'G3'],
+          ['C5',2,'C4'],['C5',1],['G4',3,'C4'],
+          ['A4',2,'F3'],['A4',1],['C5',1.5,'F3'],['B4',0.5],['A4',1],
+          ['G4',1.5,'C4'],['A4',0.5],['G4',1],['E4',3,'C4'],
+          ['A4',2,'F3'],['A4',1],['C5',1.5,'F3'],['B4',0.5],['A4',1],
+          ['G4',1.5,'C4'],['A4',0.5],['G4',1],['E4',3,'C4'],
+          ['D5',2,'G3'],['D5',1],['F5',1.5,'G3'],['D5',0.5],['B4',1],['C5',3,'C4'],['E5',3,'C4'],
+          ['C5',1.5,'C4'],['G4',0.5],['E4',1],['G4',1.5,'G3'],['F4',0.5],['D4',1],['C4',4,'C4']
+        ]
+      },
+      {
+        id: 'lastxmas',
+        title: 'Last Christmas',
+        subtitle: 'Lãng mạn • Giai điệu hoài niệm',
+        bpm: 112,
+        notes: [
+          ['E5',1.5,'C4'],['E5',0.5],['D5',1],['A4',1,'G3'],
+          ['E5',0.5,'C4'],['E5',0.5],['F5',0.5],['D5',1.5],['R',1],
+          ['D5',0.5,'A3'],['D5',0.5],['E5',0.5],['F5',0.5],['E5',0.5,'E3'],['D5',0.5],['C5',1],
+          ['B4',0.5,'A3'],['C5',0.5],['D5',0.5],['C5',1.5],['R',1],
+          ['C5',0.5,'D3'],['D5',0.5],['E5',1],['D5',1,'F3'],['C5',1],
+          ['A4',0.5,'D3'],['B4',0.5],['C5',1],['B4',1,'F3'],['A4',1],
+          ['G4',0.5,'G3'],['A4',0.5],['B4',1],['A4',1,'B3'],['G4',1],['C5',2,'C4'],['R',2]
+        ]
+      },
+      {
+        id: 'deckhalls',
+        title: 'Deck the Halls',
+        subtitle: 'Tưng bừng • Trang hoàng mùa lễ',
+        bpm: 150,
+        notes: [
+          ['G5',1.5,'C4'],['F5',0.5],['E5',1,'E3'],['D5',1],['C5',1,'C4'],['D5',1],['E5',1,'E3'],['C5',1],
+          ['D5',0.5,'G3'],['E5',0.5],['F5',0.5],['D5',0.5],['E5',1.5,'C4'],['D5',0.5],['C5',1,'G3'],['B4',1],['C5',2,'C4'],
+          ['G5',1.5,'C4'],['F5',0.5],['E5',1,'E3'],['D5',1],['C5',1,'C4'],['D5',1],['E5',1,'E3'],['C5',1],
+          ['D5',0.5,'G3'],['E5',0.5],['F5',0.5],['D5',0.5],['E5',1.5,'C4'],['D5',0.5],['C5',1,'G3'],['B4',1],['C5',2,'C4'],
+          ['D5',1.5,'G3'],['E5',0.5],['F5',1],['D5',1],['E5',1.5,'C4'],['F5',0.5],['G5',1],['D5',1],
+          ['E5',0.5,'C4'],['F5',0.5],['G5',1],['A5',0.5,'F3'],['B5',0.5],['C6',1,'C4'],['B5',1,'G3'],['A5',1],['G5',2,'G3'],
+          ['G5',1.5,'C4'],['F5',0.5],['E5',1,'E3'],['D5',1],['C5',1,'C4'],['D5',1],['E5',1,'E3'],['C5',1],
+          ['A5',0.5,'F3'],['A5',0.5],['A5',0.5],['A5',0.5],['G5',1.5,'C4'],['F5',0.5],['E5',1,'G3'],['D5',1],['C5',2,'C4']
+        ]
+      },
+      {
+        id: 'tannenbaum',
+        title: 'O Christmas Tree',
+        subtitle: 'Cổ điển • Cây thông xanh mãi',
+        bpm: 108,
+        notes: [
+          ['G4',1],['C5',0.75,'C4'],['C5',0.25],['C5',1.5],['D5',0.5],['E5',0.75,'C4'],['E5',0.25],['E5',1.5],['R',0.5],
+          ['E5',0.5,'G3'],['D5',0.5],['E5',0.5],['F5',1,'F3'],['B4',1,'G3'],['D5',1],['C5',2,'C4'],
+          ['G4',1],['C5',0.75,'C4'],['C5',0.25],['C5',1.5],['D5',0.5],['E5',0.75,'C4'],['E5',0.25],['E5',1.5],['R',0.5],
+          ['E5',0.5,'G3'],['D5',0.5],['E5',0.5],['F5',1,'F3'],['B4',1,'G3'],['D5',1],['C5',2,'C4'],
+          ['G5',0.5,'C4'],['G5',0.5],['E5',0.5],['A5',1.5,'F3'],['G5',0.5],['G5',0.5],['F5',0.5],['F5',2,'D3'],
+          ['F5',0.5,'G3'],['F5',0.5],['D5',0.5],['G5',1.5,'G3'],['F5',0.5],['F5',0.5],['E5',0.5],['E5',2,'C4'],
+          ['G4',1],['C5',0.75,'C4'],['C5',0.25],['C5',1.5],['D5',0.5],['E5',0.75,'C4'],['E5',0.25],['E5',1.5],['R',0.5],
+          ['E5',0.5,'G3'],['D5',0.5],['E5',0.5],['F5',1,'F3'],['B4',1,'G3'],['D5',1],['C5',3,'C4']
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+     *************************************************************************/
     const state = {
       name: 'Đỗ Linh Đan',
       caption: 'Merry Christmas ✨',
-      mode: 'forward', // 'forward' | 'reverse'
-      theme: 'neon',   // 'neon' | 'gold' | 'lights' | 'frost'
-      font: "'Be Vietnam Pro', sans-serif",
+      direction: 'forward',      // 'forward' | 'reverse'
+      fontId: 'bubble',
+      colorId: 'neon',
+      textBoxIndex: 0,           // 0..3
       fontSize: 28,
       glow: 100,
-      scene: 'village', // 'village' | 'aurora' | 'minimal'
+      bgId: 'village',
       customBgUrl: null,
-      customBgImageObj: null,
-      overlayOpacity: 0.32,
-      snowEnabled: true,
-      decorEnabled: true,
-      drawerOpen: true,
-      musicPlaying: false,
-      musicSource: 'jingle', // 'jingle' | 'wish' | 'silent' | 'local'
-      volume: 0.55,
-      localMusicUrl: null,
-      localMusicName: ''
+      showSnow: true,
+      showLights: true,
+      showStar: true,
+      selectedGifts: ['red-box', 'teddy', 'snowman', 'mint-box'],
+      giftScale: 100,
+      exportRatio: '16:9',       // '16:9' (1920x1080) | '9:16' (1080x1920)
+      trackId: 'jingle',
+      customAudioUrl: null,
+      customAudioTitle: '',
+      isPlaying: false,
+      volume: 0.75,
+      drawerOpen: window.innerWidth >= 1024,
+      cleanMode: false
     };
 
-    // ================= DOM ELEMENTS =================
-    const stage = document.getElementById('stage');
-    const customBgImg = document.getElementById('customBgImg');
-    const bgOverlay = document.getElementById('bgOverlay');
-    const auroraLayer = document.getElementById('auroraLayer');
-    const starsLayer = document.getElementById('starsLayer');
-    const sceneSvg = document.getElementById('sceneSvg');
-    const svgVillage = document.getElementById('svgVillage');
-    const svgHills = document.getElementById('svgHills');
-    const fairyBulbsGroup = document.getElementById('fairyBulbsGroup');
-
-    const treeRowsEl = document.getElementById('treeRows');
-    const decorLeft = document.getElementById('decorLeft');
-    const decorRight = document.getElementById('decorRight');
-    const captionDisplay = document.getElementById('captionDisplay');
-
-    const controlDrawer = document.getElementById('controlDrawer');
-    const toggleDrawerBtn = document.getElementById('toggleDrawerBtn');
-    const toggleBtnText = document.getElementById('toggleBtnText');
-
-    const nameInput = document.getElementById('nameInput');
-    const captionInput = document.getElementById('captionInput');
-    const fontSelect = document.getElementById('fontSelect');
-    const fontSizeSlider = document.getElementById('fontSizeSlider');
-    const fontSizeVal = document.getElementById('fontSizeVal');
-    const glowSlider = document.getElementById('glowSlider');
-    const glowVal = document.getElementById('glowVal');
-    const overlaySlider = document.getElementById('overlaySlider');
-    const overlayVal = document.getElementById('overlayVal');
-    const bgUpload = document.getElementById('bgUpload');
-    const clearCustomBgBtn = document.getElementById('clearCustomBgBtn');
-    const snowToggle = document.getElementById('snowToggle');
-    const decorToggle = document.getElementById('decorToggle');
-    const replayBtn = document.getElementById('replayBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const toastEl = document.getElementById('toast');
-
-    // Music DOM Elements
-    const floatingMusicBtn = document.getElementById('floatingMusicBtn');
-    const floatingDisc = document.getElementById('floatingDisc');
-    const floatingMusicText = document.getElementById('floatingMusicText');
-    const musicPlayBtn = document.getElementById('musicPlayBtn');
-    const musicSourceSelect = document.getElementById('musicSourceSelect');
-    const localMusicRow = document.getElementById('localMusicRow');
-    const localMusicLabel = document.getElementById('localMusicLabel');
-    const musicUpload = document.getElementById('musicUpload');
-    const clearLocalMusicBtn = document.getElementById('clearLocalMusicBtn');
-    const volumeSlider = document.getElementById('volumeSlider');
-    const volumeVal = document.getElementById('volumeVal');
-    const customAudio = document.getElementById('customAudio');
-
-    // ================= CHRISTMAS MUSIC BOX ENGINE (WEB AUDIO API) =================
-    const NOTE_FREQ = {
-      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
-      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77
-    };
-
-    // Format: [melodyNote, beats, optionalHarmonyNote]
-    const MELODIES = {
-      jingle: {
-        title: 'Jingle Bells',
-        tempo: 138,
-        notes: [
-          ['E5',1,'C4'], ['E5',1,null], ['E5',2,'G3'],
-          ['E5',1,'C4'], ['E5',1,null], ['E5',2,'G3'],
-          ['E5',1,'C4'], ['G5',1,null], ['C5',1.5,'E4'], ['D5',0.5,null], ['E5',4,'C4'],
-          ['F5',1,'F3'], ['F5',1,null], ['F5',1.5,'A3'], ['F5',0.5,null],
-          ['F5',1,'C4'], ['E5',1,null], ['E5',1,'G3'], ['E5',0.5,null], ['E5',0.5,null],
-          ['E5',1,'G3'], ['D5',1,null], ['D5',1,'B3'], ['E5',1,null], ['D5',2,'G3'], ['G5',2,'B3'],
-          ['E5',1,'C4'], ['E5',1,null], ['E5',2,'G3'],
-          ['E5',1,'C4'], ['E5',1,null], ['E5',2,'G3'],
-          ['E5',1,'C4'], ['G5',1,null], ['C5',1.5,'E4'], ['D5',0.5,null], ['E5',4,'C4'],
-          ['F5',1,'F3'], ['F5',1,null], ['F5',1.5,'A3'], ['F5',0.5,null],
-          ['F5',1,'C4'], ['E5',1,null], ['E5',1,'G3'], ['E5',0.5,null], ['E5',0.5,null],
-          ['G5',1,'G3'], ['G5',1,null], ['F5',1,'B3'], ['D5',1,null], ['C5',4,'C4']
-        ]
-      },
-      wish: {
-        title: 'Merry Christmas',
-        tempo: 132,
-        notes: [
-          ['G4',1,null],
-          ['C5',1,'C4'], ['C5',0.5,null], ['D5',0.5,null], ['C5',0.5,null], ['B4',0.5,null],
-          ['A4',1,'F3'], ['A4',1,null], ['A4',1,'A3'],
-          ['D5',1,'D4'], ['D5',0.5,null], ['E5',0.5,null], ['D5',0.5,null], ['C5',0.5,null],
-          ['B4',1,'G3'], ['G4',1,null], ['G4',1,'B3'],
-          ['E5',1,'E4'], ['E5',0.5,null], ['F5',0.5,null], ['E5',0.5,null], ['D5',0.5,null],
-          ['C5',1,'A3'], ['A4',1,null], ['G4',0.5,null], ['G4',0.5,null],
-          ['A4',1,'F3'], ['D5',1,'G3'], ['B4',1,'B3'], ['C5',2,'C4'], [null,1,null]
-        ]
-      },
-      silent: {
-        title: 'Silent Night',
-        tempo: 88,
-        notes: [
-          ['G4',1.5,'C4'], ['A4',0.5,null], ['G4',1,null], ['E4',3,'G3'],
-          ['G4',1.5,'C4'], ['A4',0.5,null], ['G4',1,null], ['E4',3,'G3'],
-          ['D5',2,'G3'], ['D5',1,null], ['B4',3,'B3'],
-          ['C5',2,'C4'], ['C5',1,null], ['G4',3,'E4'],
-          ['A4',2,'F3'], ['A4',1,null], ['C5',1.5,'A3'], ['B4',0.5,null], ['A4',1,null],
-          ['G4',1.5,'C4'], ['A4',0.5,null], ['G4',1,null], ['E4',3,'G3'],
-          ['D5',2,'G3'], ['D5',1,null], ['F5',1.5,'B3'], ['D5',0.5,null], ['B4',1,null],
-          ['C5',3,'C4'], ['E5',3,'G3'],
-          ['C5',1.5,'C4'], ['G4',0.5,null], ['E4',1,null], ['G4',1.5,'G3'], ['F4',0.5,null], ['D4',1,null],
-          ['C4',4,'C3'], [null,2,null]
-        ]
-      }
-    };
-
+    let starPositions = [];
+    let snowflakes = [];
     let audioCtx = null;
-    let masterGain = null;
-    let melodyTimer = null;
-    let currentStep = 0;
+    let musicTimer = null;
+    let noteIndex = 0;
 
-    function ensureAudioContext() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = state.volume;
-        masterGain.connect(audioCtx.destination);
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    // Celesta / Music Box tone with soft ADSR envelope
-    function playMusicBoxNote(freq, durationSec, velocity = 0.24) {
-      if (!audioCtx || !masterGain || !freq) return;
-      const now = audioCtx.currentTime;
-
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const noteGain = audioCtx.createGain();
-
-      osc1.type = 'sine';
-      osc1.frequency.setValueAtTime(freq, now);
-
-      // Gentle bell-like overtone one octave higher
-      osc2.type = 'triangle';
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const overtoneGain = audioCtx.createGain();
-      overtoneGain.gain.setValueAtTime(0.14, now);
-      overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.45, durationSec));
-
-      // Smooth ADSR
-      noteGain.gain.setValueAtTime(0.0001, now);
-      noteGain.gain.linearRampToValueAtTime(velocity, now + 0.018);
-      noteGain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.55, durationSec * 1.15));
-
-      osc1.connect(noteGain);
-      osc2.connect(overtoneGain);
-      overtoneGain.connect(noteGain);
-      noteGain.connect(masterGain);
-
-      const stopTime = now + Math.max(0.6, durationSec * 1.2);
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(stopTime);
-      osc2.stop(stopTime);
-    }
-
-    function scheduleNextNote() {
-      if (!state.musicPlaying || !MELODIES[state.musicSource]) return;
-      const song = MELODIES[state.musicSource];
-      const [melodyNote, beats, harmonyNote] = song.notes[currentStep];
-      const beatSec = 60 / song.tempo;
-      const durSec = beats * beatSec;
-
-      if (melodyNote && NOTE_FREQ[melodyNote]) {
-        playMusicBoxNote(NOTE_FREQ[melodyNote], durSec, 0.26);
-      }
-      if (harmonyNote && NOTE_FREQ[harmonyNote]) {
-        playMusicBoxNote(NOTE_FREQ[harmonyNote], durSec * 1.35, 0.11);
-      }
-
-      currentStep = (currentStep + 1) % song.notes.length;
-      melodyTimer = setTimeout(scheduleNextNote, durSec * 1000);
-    }
-
-    function stopAllMusic() {
-      clearTimeout(melodyTimer);
-      melodyTimer = null;
-      customAudio.pause();
-      state.musicPlaying = false;
-      updateMusicUI();
-    }
-
-    async function startMusic() {
-      clearTimeout(melodyTimer);
-      customAudio.pause();
-
-      if (MELODIES[state.musicSource]) {
-        ensureAudioContext();
-        state.musicPlaying = true;
-        currentStep = 0;
-        scheduleNextNote();
-        updateMusicUI();
-        return;
-      }
-
-      if (state.musicSource === 'local') {
-        if (!state.localMusicUrl) {
-          showToast('🎧 Vui lòng chọn file nhạc (.mp3/.wav) từ máy trước nhé!');
-          musicUpload.click();
-          return;
-        }
-        customAudio.src = state.localMusicUrl;
-        customAudio.volume = state.volume;
-        try {
-          await customAudio.play();
-          state.musicPlaying = true;
-          updateMusicUI();
-        } catch (err) {
-          state.musicPlaying = false;
-          updateMusicUI();
-          showToast('Không thể phát file nhạc này.');
-        }
-      }
-    }
-
-    function toggleMusic() {
-      if (state.musicPlaying) {
-        stopAllMusic();
-      } else {
-        startMusic();
-      }
-    }
-
-    function updateMusicUI() {
-      if (state.musicPlaying) {
-        floatingMusicBtn.classList.add('music-playing');
-        floatingDisc.classList.add('music-disc-spin');
-        musicPlayBtn.textContent = '⏸ Tạm dừng';
-        musicPlayBtn.classList.replace('bg-emerald-500/25', 'bg-amber-500/25');
-        musicPlayBtn.classList.replace('text-emerald-200', 'text-amber-200');
-        musicPlayBtn.classList.replace('border-emerald-400/40', 'border-amber-400/40');
-
-        const label = MELODIES[state.musicSource]
-          ? MELODIES[state.musicSource].title
-          : (state.localMusicName || 'Nhạc của bạn');
-        floatingMusicText.textContent = label;
-      } else {
-        floatingMusicBtn.classList.remove('music-playing');
-        floatingDisc.classList.remove('music-disc-spin');
-        musicPlayBtn.textContent = '▶ Phát nhạc';
-        musicPlayBtn.classList.replace('bg-amber-500/25', 'bg-emerald-500/25');
-        musicPlayBtn.classList.replace('text-amber-200', 'text-emerald-200');
-        musicPlayBtn.classList.replace('border-amber-400/40', 'border-emerald-400/40');
-        floatingMusicText.textContent = 'Bật nhạc Noel';
-      }
-    }
-
-    // ================= TOAST NOTIFICATION =================
+    /*************************************************************************
+     * 3. HÀM TIỆN ÍCH & THÔNG BÁO TOAST
+     *************************************************************************/
     let toastTimer = null;
     function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.style.opacity = '1';
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toastEl.style.opacity = '0';
-      }, 2800);
+        box.classList.add('opacity-0', '-translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
     }
 
-    // ================= BACKGROUND STARS & FAIRY LIGHTS =================
-    let starPositions = [];
-    function initStars() {
-      starsLayer.innerHTML = '';
-      starPositions = [];
-      const count = 65;
-      for (let i = 0; i < count; i++) {
-        const x = Math.random() * 100;
-        const y = Math.random() * 64;
-        const size = 1 + Math.random() * 2.2;
-        starPositions.push({ x, y, size });
-
-        const el = document.createElement('span');
-        el.className = 'bg-star';
-        el.style.left = `${x}%`;
-        el.style.top = `${y}%`;
-        el.style.width = `${size}px`;
-        el.style.height = `${size}px`;
-        el.style.setProperty('--dur', `${(2 + Math.random() * 3.5).toFixed(2)}s`);
-        el.style.setProperty('--delay', `${(Math.random() * 3).toFixed(2)}s`);
-        starsLayer.appendChild(el);
-      }
+    function lerp(a, b, t) {
+      return Math.round(a + (b - a) * t);
     }
 
-    const fairyColors = ['#fde047', '#fb7185', '#34d399', '#38bdf8'];
-    function initFairyLights() {
-      fairyBulbsGroup.innerHTML = '';
-      const count = 22;
-      for (let i = 0; i <= count; i++) {
-        const t = i / count;
-        // Approximate y along the curved wire
-        const x = t * 1200;
-        const y = t <= 0.5
-          ? (1 - t * 2) * (1 - t * 2) * 12 + 2 * (1 - t * 2) * (t * 2) * 72 + (t * 2) * (t * 2) * 26
-          : (1 - (t - 0.5) * 2) * (1 - (t - 0.5) * 2) * 26 + 2 * (1 - (t - 0.5) * 2) * ((t - 0.5) * 2) * (-20) + ((t - 0.5) * 2) * ((t - 0.5) * 2) * 16;
-        const safeY = Math.max(10, Math.min(72, y + 6));
-        const color = fairyColors[i % fairyColors.length];
-
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', 'bulb');
-        g.style.setProperty('--b-dur', `${(1.8 + (i % 5) * 0.45).toFixed(2)}s`);
-        g.style.setProperty('--b-delay', `${((i % 7) * 0.3).toFixed(2)}s`);
-
-        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        halo.setAttribute('cx', x);
-        halo.setAttribute('cy', safeY + 4);
-        halo.setAttribute('r', '13');
-        halo.setAttribute('fill', color);
-        halo.setAttribute('opacity', '0.28');
-
-        const bulb = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-        bulb.setAttribute('cx', x);
-        bulb.setAttribute('cy', safeY + 4);
-        bulb.setAttribute('rx', '4.2');
-        bulb.setAttribute('ry', '6');
-        bulb.setAttribute('fill', color);
-
-        g.appendChild(halo);
-        g.appendChild(bulb);
-        fairyBulbsGroup.appendChild(g);
-      }
+    // Tách chuỗi chuẩn Unicode (hỗ trợ hoàn hảo tiếng Việt có dấu)
+    function splitGraphemes(str) {
+      return Array.from(str);
     }
 
-    // ================= TREE BUILDING ALGORITHMS =================
-    function normalizeText(str) {
-      return str.replace(/\s+/g, ' ').trim();
+    // Chuyển tên sang dạng viết thường, bỏ dấu tiếng Việt và khoảng trắng
+    function toLowerNoAccent(str) {
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
     }
 
-    function buildTreeRows(rawText, mode) {
-      const text = normalizeText(rawText);
-      if (!text) return ['🎄'];
+    // Tạo danh sách các tầng chữ cho cây thông
+    function buildTreeLines(rawName, direction) {
+      const cleaned = rawName.trim().replace(/\s+/g, ' ');
+      if (!cleaned) return ['★'];
 
-      if (mode === 'forward') {
-        // Xuôi (Họ -> Tên): progressive char-by-char, skipping space-only steps
-        const chars = Array.from(text);
-        const rows = [];
+      const lines = [];
+      if (direction === 'forward') {
+        const chars = splitGraphemes(cleaned);
         let acc = '';
         for (let i = 0; i < chars.length; i++) {
           acc += chars[i];
           if (chars[i] === ' ') continue;
-          rows.push(acc);
+          lines.push(acc);
         }
-        return rows;
       } else {
-        // Ngược (Tên -> Họ): build last word first, then reveal each preceding word left-to-right in front
-        const words = text.split(' ');
-        const rows = [];
+        // Kiểu ngược giống video: từng chữ từ cuối lên đầu (m -> ma -> mai -> n mai -> ...)
+        const words = cleaned.split(' ');
         let suffix = '';
-
         for (let w = words.length - 1; w >= 0; w--) {
-          const wordChars = Array.from(words[w]);
-          let prefix = '';
-          for (let c = 0; c < wordChars.length; c++) {
-            prefix += wordChars[c];
-            rows.push(suffix ? `${prefix} ${suffix}` : prefix);
+          const wChars = splitGraphemes(words[w]);
+          let prefixPart = '';
+          for (let i = 0; i < wChars.length; i++) {
+            prefixPart += wChars[i];
+            const row = suffix ? (prefixPart + ' ' + suffix) : prefixPart;
+            lines.push(row);
           }
-          suffix = suffix ? `${words[w]} ${suffix}` : words[w];
+          suffix = suffix ? (words[w] + ' ' + suffix) : words[w];
         }
-        return rows;
       }
+      return lines;
     }
 
-    // ================= COLOR & GLOW HELPERS =================
-    const ORNAMENT_PALETTE = ['#fb7185', '#fde047', '#38bdf8', '#e879f9'];
+    /*************************************************************************
+     * 4. RENDER CÂY THÔNG, QUÀ, SAO, ĐÈN NHÁY & TUYẾT
+     *************************************************************************/
+    function renderTree() {
+      const container = document.getElementById('treeRowsContainer');
+      const lines = buildTreeLines(state.name, state.direction);
+      const fontObj = FONTS.find(f => f.id === state.fontId) || FONTS[0];
+      const theme = COLOR_THEMES.find(c => c.id === state.colorId) || COLOR_THEMES[0];
+      const boxMode = TEXT_BOX_MODES[state.textBoxIndex];
 
-    function getRowBaseColor(theme, rowIndex, totalRows) {
-      const t = totalRows > 1 ? rowIndex / (totalRows - 1) : 1;
-      if (theme === 'neon') {
-        const r = Math.round(134 - 110 * t);
-        const g = Math.round(255 - 65 * t);
-        const b = Math.round(160 - 70 * t);
-        return `rgb(${r}, ${g}, ${b})`;
-      }
-      if (theme === 'gold') {
-        const r = 255;
-        const g = Math.round(236 - 48 * t);
-        const b = Math.round(140 - 80 * t);
-        return `rgb(${r}, ${g}, ${b})`;
-      }
-      if (theme === 'frost') {
-        const r = Math.round(240 - 115 * t);
-        const g = Math.round(252 - 22 * t);
-        const b = 255;
-        return `rgb(${r}, ${g}, ${b})`;
-      }
-      // 'lights' base emerald green
-      const r = Math.round(90 - 65 * t);
-      const g = Math.round(235 - 50 * t);
-      const b = Math.round(140 - 45 * t);
-      return `rgb(${r}, ${g}, ${b})`;
-    }
+      document.documentElement.style.setProperty('--tree-font', fontObj.css);
+      container.innerHTML = '';
 
-    function getRowGlowShadow(theme, glowPercent) {
-      const factor = glowPercent / 100;
-      const baseDrop = `0 2px 5px rgba(0, 0, 0, 0.85)`;
-      if (factor <= 0.02) return baseDrop;
+      // Tự động tính cỡ chữ thích ứng theo kích thước màn hình (cả điện thoại lẫn máy tính 16:9)
+      const zone = document.getElementById('treeInteractiveZone');
+      const availW = Math.max(260, (zone ? zone.clientWidth : window.innerWidth) - 36);
+      const availH = Math.max(220, (zone ? zone.clientHeight : window.innerHeight * 0.55) - 185);
+      const maxLen = Math.max(...lines.map(l => splitGraphemes(l).length), 1);
 
-      const r1 = (8 * factor).toFixed(1);
-      const r2 = (20 * factor).toFixed(1);
+      const maxByWidth = availW / (maxLen * 0.68);
+      const maxByHeight = availH / (lines.length * 1.18);
+      const effectiveSize = Math.max(12, Math.round(Math.min(state.fontSize, maxByWidth, maxByHeight)));
+      const glowFactor = state.glow / 100;
 
-      if (theme === 'neon' || theme === 'lights') {
-        return `${baseDrop}, 0 0 ${r1}px rgba(52, 211, 153, ${0.75 * Math.min(factor, 1.2)}), 0 0 ${r2}px rgba(16, 185, 129, ${0.45 * Math.min(factor, 1.2)})`;
-      }
-      if (theme === 'gold') {
-        return `${baseDrop}, 0 0 ${r1}px rgba(251, 191, 36, ${0.85 * Math.min(factor, 1.2)}), 0 0 ${r2}px rgba(245, 158, 11, ${0.5 * Math.min(factor, 1.2)})`;
-      }
-      // frost
-      return `${baseDrop}, 0 0 ${r1}px rgba(103, 232, 249, ${0.85 * Math.min(factor, 1.2)}), 0 0 ${r2}px rgba(56, 189, 248, ${0.5 * Math.min(factor, 1.2)})`;
-    }
+      lines.forEach((line, idx) => {
+        const row = document.createElement('div');
+        row.className = 'tree-row font-extrabold ' + boxMode.cls;
+        row.style.fontSize = effectiveSize + 'px';
+        row.style.animationDelay = (idx * 36) + 'ms';
 
-    // Deterministic pseudo-random for consistent ornament placement in DOM & PNG export
-    function isOrnamentPosition(rowIdx, charIdx) {
-      const hash = ((rowIdx + 1) * 37 + (charIdx + 1) * 17) % 11;
-      return hash === 0 || hash === 5;
-    }
-
-    function getOrnamentColor(rowIdx, charIdx) {
-      const idx = ((rowIdx + 1) * 7 + (charIdx + 1) * 13) % ORNAMENT_PALETTE.length;
-      return ORNAMENT_PALETTE[idx];
-    }
-
-    // ================= RENDER TREE =================
-    function renderTree(animate = true) {
-      const rows = buildTreeRows(state.name, state.mode);
-      treeRowsEl.innerHTML = '';
-
-      // Auto-scale font size slightly if there are many rows so it fits neatly on screen
-      const maxAvailableHeight = window.innerHeight * 0.56;
-      const estimatedRowH = state.fontSize * 1.15;
-      const autoScale = rows.length * estimatedRowH > maxAvailableHeight
-        ? Math.max(0.55, maxAvailableHeight / (rows.length * estimatedRowH))
-        : 1;
-      const effectiveSize = Math.round(state.fontSize * autoScale * 10) / 10;
-
-      document.documentElement.style.setProperty('--tree-font', state.font);
-
-      const glowShadow = getRowGlowShadow(state.theme, state.glow);
-
-      rows.forEach((rowText, rowIdx) => {
-        const div = document.createElement('div');
-        div.className = 'tree-row font-bold';
-        div.style.fontSize = `${effectiveSize}px`;
-        div.style.color = getRowBaseColor(state.theme, rowIdx, rows.length);
-        div.style.textShadow = glowShadow;
-
-        if (animate) {
-          div.style.animationDelay = `${rowIdx * 45}ms`;
-        } else {
-          div.style.animation = 'none';
-          div.style.opacity = '1';
-          div.style.transform = 'none';
-        }
-
-        if (state.theme === 'lights') {
-          const chars = Array.from(rowText);
+        if (theme.isRainbow) {
+          const chars = splitGraphemes(line);
           chars.forEach((ch, cIdx) => {
-            if (ch !== ' ' && isOrnamentPosition(rowIdx, cIdx)) {
-              const span = document.createElement('span');
+            const span = document.createElement('span');
+            if (ch === ' ') {
+              span.textContent = ' ';
+            } else {
+              const color = ORNAMENT_PALETTE[(idx + cIdx) % ORNAMENT_PALETTE.length];
               span.textContent = ch;
               span.className = 'ornament-char';
-              span.style.color = getOrnamentColor(rowIdx, cIdx);
-              span.style.setProperty('--o-dur', `${(1.3 + ((rowIdx + cIdx) % 4) * 0.35).toFixed(2)}s`);
-              span.style.setProperty('--o-delay', `${(((rowIdx * 3 + cIdx) % 6) * 0.25).toFixed(2)}s`);
-              div.appendChild(span);
-            } else {
-              div.appendChild(document.createTextNode(ch));
+              span.style.color = color;
+              span.style.setProperty('--o-dur', (1.4 + ((idx * 7 + cIdx * 3) % 12) * 0.12) + 's');
+              span.style.setProperty('--o-delay', (((idx + cIdx) % 8) * 0.15) + 's');
+              if (glowFactor > 0 && boxMode.id !== 'frost') {
+                span.style.textShadow = `0 0 ${Math.round(10 * glowFactor)}px ${color}`;
+              }
             }
+            row.appendChild(span);
           });
         } else {
-          div.textContent = rowText;
+          const t = lines.length > 1 ? idx / (lines.length - 1) : 1;
+          const r = lerp(theme.top[0], theme.bot[0], t);
+          const g = lerp(theme.top[1], theme.bot[1], t);
+          const b = lerp(theme.top[2], theme.bot[2], t);
+          row.textContent = line;
+          // Nếu đang bật nền trắng IG thì giữ chữ đậm nét dễ đọc
+          if (boxMode.id === 'frost') {
+            row.style.color = `rgb(${Math.max(15, theme.bot[0] - 35)}, ${Math.max(15, theme.bot[1] - 35)}, ${Math.max(15, theme.bot[2] - 35)})`;
+            row.style.textShadow = 'none';
+          } else {
+            row.style.color = `rgb(${r}, ${g}, ${b})`;
+            if (glowFactor > 0) {
+              row.style.textShadow = `0 0 ${Math.round(8 * glowFactor)}px ${theme.glow}, 0 0 ${Math.round(20 * glowFactor)}px ${theme.glow}`;
+            } else {
+              row.style.textShadow = 'none';
+            }
+          }
         }
-
-        treeRowsEl.appendChild(div);
+        container.appendChild(row);
       });
 
-      // Update caption
-      const cap = state.caption.trim();
-      captionDisplay.textContent = cap;
-      captionDisplay.style.display = cap ? 'block' : 'none';
-      captionDisplay.style.fontFamily = state.font;
-
-      // Update decorations visibility
-      decorLeft.style.opacity = state.decorEnabled ? '1' : '0';
-      decorLeft.style.transform = state.decorEnabled ? 'scale(1)' : 'scale(0.8)';
-      decorRight.style.opacity = state.decorEnabled ? '1' : '0';
-      decorRight.style.transform = state.decorEnabled ? 'scale(1)' : 'scale(0.8)';
+      document.getElementById('starTopper').style.display = state.showStar ? 'block' : 'none';
+      document.getElementById('igHandleDisplay').textContent = toLowerNoAccent(state.name) || 'caythong';
+      document.getElementById('captionDisplay').textContent = state.caption;
     }
 
-    // ================= SCENE & BACKGROUND =================
-    function applyScene() {
-      stage.classList.remove('bg-village', 'bg-aurora', 'bg-minimal');
+    // Render các món quà người dùng đã chọn dưới gốc cây
+    function renderGiftsOnStage() {
+      const container = document.getElementById('giftsStageContainer');
+      container.innerHTML = '';
+
+      const scale = state.giftScale / 100;
+      state.selectedGifts.forEach((giftId, idx) => {
+        const gift = GIFT_CATALOG.find(g => g.id === giftId);
+        if (!gift) return;
+
+        const wrap = document.createElement('button');
+        wrap.type = 'button';
+        wrap.title = gift.name + ' (Chạm để xem hiệu ứng!)';
+        wrap.className = 'gift-item relative focus:outline-none';
+        wrap.style.animationDelay = (idx * 55) + 'ms';
+        wrap.style.transform = `scale(${scale})`;
+        wrap.style.margin = `${Math.round((scale - 1) * 8)}px ${Math.round((scale - 1) * 6)}px`;
+        wrap.innerHTML = gift.svg;
+
+        // Hiệu ứng nảy + bắn sao lấp lánh khi bấm vào quà
+        wrap.addEventListener('click', (e) => {
+          e.stopPropagation();
+          wrap.classList.remove('gift-bounce');
+          void wrap.offsetWidth;
+          wrap.classList.add('gift-bounce');
+          spawnGiftSparkles(wrap);
+          showToast(`${gift.emoji} ${gift.name}!`);
+        });
+
+        container.appendChild(wrap);
+      });
+
+      document.getElementById('giftCountBadge').textContent = state.selectedGifts.length;
+    }
+
+    function spawnGiftSparkles(el) {
+      const stage = document.getElementById('storyFrame');
+      const rect = el.getBoundingClientRect();
+      const stageRect = stage.getBoundingClientRect();
+      const cx = rect.left - stageRect.left + rect.width / 2;
+      const cy = rect.top - stageRect.top + rect.height / 2;
+      const icons = ['✨', '⭐', '❄️', '💛', '🎄'];
+
+      for (let i = 0; i < 6; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'sparkle-burst';
+        sp.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4 - 0.2);
+        const dist = 28 + Math.random() * 26;
+        sp.style.left = cx + 'px';
+        sp.style.top = cy + 'px';
+        sp.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        sp.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 14) + 'px');
+        stage.appendChild(sp);
+        setTimeout(() => sp.remove(), 880);
+      }
+    }
+
+    // Khởi tạo bầu trời sao lấp lánh (trải đều khung 16:9 và mobile)
+    function initStars() {
+      const layer = document.getElementById('starsLayer');
+      layer.innerHTML = '';
+      starPositions = [];
+      const count = 82;
+      for (let i = 0; i < count; i++) {
+        const x = Math.random() * 100;
+        const y = Math.random() * 72;
+        const size = 1.4 + Math.random() * 2.6;
+        starPositions.push({ x, y, size });
+
+        const dot = document.createElement('span');
+        dot.className = 'bg-star';
+        dot.style.left = x + '%';
+        dot.style.top = y + '%';
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.setProperty('--dur', (2 + Math.random() * 3) + 's');
+        dot.style.setProperty('--delay', (Math.random() * 3) + 's');
+        layer.appendChild(dot);
+      }
+    }
+
+    // Khởi tạo dây đèn nháy trải rộng 16:9
+    function initFairyLights() {
+      const group = document.getElementById('fairyBulbsGroup');
+      group.innerHTML = '';
+      const colors = ['#f87171', '#facc15', '#4ade80', '#38bdf8', '#f472b6', '#fb923c'];
+      const total = 21;
+      for (let i = 0; i < total; i++) {
+        const t = (i + 0.5) / total;
+        const x = -10 + t * 1460;
+        const y = 26 + Math.sin(t * Math.PI * 3) * 16;
+        const col = colors[i % colors.length];
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', x.toFixed(1));
+        circle.setAttribute('cy', y.toFixed(1));
+        circle.setAttribute('r', '5.5');
+        circle.setAttribute('fill', col);
+        circle.setAttribute('class', 'bulb');
+        circle.style.setProperty('--b-dur', (1.6 + (i % 4) * 0.4) + 's');
+        circle.style.setProperty('--b-delay', (i * 0.14) + 's');
+        group.appendChild(circle);
+      }
+    }
+
+    // Áp dụng nền cảnh
+    function applyBackground() {
+      const frame = document.getElementById('storyFrame');
+      const customImg = document.getElementById('customBgImg');
+      const scrim = document.getElementById('customBgScrim');
+      const aurora = document.getElementById('auroraLayer');
+      const village = document.getElementById('villageDecor');
+
+      frame.classList.remove('bg-village', 'bg-aurora', 'bg-rose', 'bg-minimal');
 
       if (state.customBgUrl) {
-        customBgImg.src = state.customBgUrl;
-        customBgImg.classList.remove('hidden');
-        clearCustomBgBtn.classList.remove('hidden');
-        auroraLayer.classList.add('hidden');
-        sceneSvg.classList.add('hidden');
+        customImg.src = state.customBgUrl;
+        customImg.classList.remove('hidden');
+        scrim.classList.remove('hidden');
+        aurora.classList.add('hidden');
+        village.classList.add('hidden');
       } else {
-        customBgImg.classList.add('hidden');
-        clearCustomBgBtn.classList.add('hidden');
-        stage.classList.add(`bg-${state.scene}`);
-        sceneSvg.classList.remove('hidden');
-
-        if (state.scene === 'village') {
-          auroraLayer.classList.add('hidden');
-          svgVillage.style.display = 'block';
-          svgHills.style.display = 'block';
-        } else if (state.scene === 'aurora') {
-          auroraLayer.classList.remove('hidden');
-          svgVillage.style.display = 'none';
-          svgHills.style.display = 'block';
-        } else {
-          auroraLayer.classList.add('hidden');
-          svgVillage.style.display = 'none';
-          svgHills.style.display = 'none';
-        }
+        customImg.classList.add('hidden');
+        scrim.classList.add('hidden');
+        frame.classList.add('bg-' + state.bgId);
+        aurora.classList.toggle('hidden', state.bgId !== 'aurora');
+        village.classList.toggle('hidden', state.bgId !== 'village');
       }
 
-      bgOverlay.style.background = `rgba(4, 8, 20, ${state.overlayOpacity})`;
+      document.getElementById('fairyLightsLayer').style.display = state.showLights ? 'block' : 'none';
+      document.getElementById('snowCanvas').style.opacity = state.showSnow ? '1' : '0';
     }
 
-    // ================= FALLING SNOW CANVAS =================
+    /* ================= HIỆU ỨNG TUYẾT RƠI CANVAS ================= */
     const snowCanvas = document.getElementById('snowCanvas');
     const snowCtx = snowCanvas.getContext('2d');
-    let snowflakes = [];
 
     function resizeSnowCanvas() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-      initSnowflakes();
-    }
-
-    function initSnowflakes() {
-      const count = Math.min(130, Math.floor((snowCanvas.width * snowCanvas.height) / 11000));
-      snowflakes = [];
-      for (let i = 0; i < count; i++) {
-        const depth = Math.random(); // 0 (far) -> 1 (near)
+      const rect = document.getElementById('storyFrame').getBoundingClientRect();
+      snowCanvas.width = Math.max(1, Math.floor(rect.width));
+      snowCanvas.height = Math.max(1, Math.floor(rect.height));
+      const targetCount = snowCanvas.width >= 768 ? 95 : 55;
+      while (snowflakes.length < targetCount) {
         snowflakes.push({
           x: Math.random() * snowCanvas.width,
           y: Math.random() * snowCanvas.height,
-          r: 1.1 + depth * 2.8,
-          speedY: 0.45 + depth * 1.45,
-          swayAmp: 0.3 + depth * 0.7,
-          swayPhase: Math.random() * Math.PI * 2,
-          opacity: 0.25 + depth * 0.65
+          r: 1 + Math.random() * 2.6,
+          vy: 0.45 + Math.random() * 1.15,
+          vx: (Math.random() - 0.5) * 0.55,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.55
         });
+      }
+      if (snowflakes.length > targetCount) {
+        snowflakes.length = targetCount;
       }
     }
 
     function animateSnow() {
       snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      if (state.snowEnabled) {
+      if (state.showSnow) {
         for (const f of snowflakes) {
-          f.y += f.speedY;
-          f.swayPhase += 0.015;
-          f.x += Math.sin(f.swayPhase) * f.swayAmp;
-
-          if (f.y > snowCanvas.height + 6) {
-            f.y = -6;
+          f.y += f.vy;
+          f.phase += 0.015;
+          f.x += f.vx + Math.sin(f.phase) * 0.35;
+          if (f.y > snowCanvas.height + 5) {
+            f.y = -5;
             f.x = Math.random() * snowCanvas.width;
           }
-          if (f.x > snowCanvas.width + 6) f.x = -6;
-          if (f.x < -6) f.x = snowCanvas.width + 6;
+          if (f.x < -5) f.x = snowCanvas.width + 5;
+          if (f.x > snowCanvas.width + 5) f.x = -5;
 
           snowCtx.beginPath();
           snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          snowCtx.fillStyle = `rgba(240, 249, 255, ${f.opacity})`;
+          snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
           snowCtx.fill();
         }
       }
       requestAnimationFrame(animateSnow);
     }
 
-    // ================= HIGH-RES PNG EXPORT =================
-    async function exportPNG() {
-      try {
-        await document.fonts.ready;
+    /*************************************************************************
+     * 5. BỘ PHÁT NHẠC GIÁNG SINH (6 BÀI HỘP NHẠC WEB AUDIO + TỰ UP MP3)
+     *************************************************************************/
+    const customAudioEl = document.getElementById('customAudioEl');
 
-        const W = 1080;
-        const H = 1620;
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Âm sắc hộp nhạc chuông Giáng Sinh trong trẻo (Music Box + Harmonic Bell)
+    function playBellNote(freq, durationSec, isBass = false) {
+      if (!audioCtx || !freq || state.volume <= 0.001) return;
+      const now = audioCtx.currentTime;
+      const gain = audioCtx.createGain();
+      const vol = state.volume * (isBass ? 0.12 : 0.24);
+
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = isBass ? 'sine' : 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      // Họa âm chuông nhẹ cho giai điệu chính
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.setValueAtTime(isBass ? 0.0 : 0.22, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.28, durationSec * 1.45));
+
+      osc1.connect(gain);
+      osc2.connect(harmGain);
+      harmGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      const stopTime = now + Math.max(0.32, durationSec * 1.5);
+      osc1.stop(stopTime);
+      osc2.stop(stopTime);
+    }
+
+    function stopBuiltinLoop() {
+      if (musicTimer) {
+        clearTimeout(musicTimer);
+        musicTimer = null;
+      }
+    }
+
+    function scheduleNextNote() {
+      if (!state.isPlaying || state.customAudioUrl) return;
+      const track = BUILTIN_TRACKS.find(t => t.id === state.trackId) || BUILTIN_TRACKS[0];
+      const item = track.notes[noteIndex % track.notes.length];
+      const [noteName, beats, bassName] = item;
+      const beatSec = 60 / track.bpm;
+      const durSec = beats * beatSec;
+
+      if (noteName && NOTE_FREQ[noteName]) {
+        playBellNote(NOTE_FREQ[noteName], durSec, false);
+      }
+      if (bassName && NOTE_FREQ[bassName]) {
+        playBellNote(NOTE_FREQ[bassName], durSec * 1.5, true);
+      }
+
+      noteIndex = (noteIndex + 1) % track.notes.length;
+      musicTimer = setTimeout(scheduleNextNote, durSec * 1000);
+    }
+
+    function startMusic() {
+      try {
+        state.isPlaying = true;
+        if (state.customAudioUrl) {
+          stopBuiltinLoop();
+          customAudioEl.volume = state.volume;
+          customAudioEl.play().catch(() => {
+            showToast('Hãy chạm lại để trình duyệt cho phép phát nhạc 🎵');
+          });
+        } else {
+          customAudioEl.pause();
+          ensureAudioCtx();
+          stopBuiltinLoop();
+          scheduleNextNote();
+        }
+        updateMusicUI();
+      } catch (err) {
+        showToast('Không thể khởi tạo âm thanh trên trình duyệt này.');
+      }
+    }
+
+    function pauseMusic() {
+      state.isPlaying = false;
+      stopBuiltinLoop();
+      customAudioEl.pause();
+      updateMusicUI();
+    }
+
+    function toggleMusic() {
+      if (state.isPlaying) pauseMusic();
+      else startMusic();
+    }
+
+    function updateMusicUI() {
+      const currentName = state.customAudioUrl
+        ? state.customAudioTitle
+        : (BUILTIN_TRACKS.find(t => t.id === state.trackId)?.title || 'Jingle Bells');
+
+      document.getElementById('drawerNowPlaying').textContent = currentName;
+      document.getElementById('igMusicTitle').textContent = state.isPlaying
+        ? `♫ ${currentName}`
+        : `♫ ${currentName} • Chạm để phát`;
+
+      const eq = document.getElementById('igEqBars');
+      eq.classList.toggle('music-playing', state.isPlaying);
+
+      const playBtn = document.getElementById('btnTogglePlay');
+      playBtn.textContent = state.isPlaying ? '⏸ Tạm dừng' : '▶ Phát nhạc';
+
+      // Đánh dấu bài đang chọn trong danh sách
+      document.querySelectorAll('.track-item-btn').forEach(btn => {
+        const active = !state.customAudioUrl && btn.dataset.track === state.trackId;
+        btn.classList.toggle('border-emerald-400', active);
+        btn.classList.toggle('bg-emerald-500/20', active);
+        btn.classList.toggle('border-white/10', !active);
+        btn.classList.toggle('bg-white/5', !active);
+      });
+    }
+
+    /*************************************************************************
+     * 6. KHỞI TẠO CÁC BỘ CHỌN UI (PHÔNG, MÀU, 8 QUÀ, 6 NHẠC)
+     *************************************************************************/
+    function buildPickers() {
+      // 1. Thanh chọn phông nhanh kiểu IG
+      const quickFontBar = document.getElementById('quickFontBar');
+      quickFontBar.innerHTML = '';
+      FONTS.forEach(f => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.font = f.id;
+        btn.textContent = f.label;
+        btn.style.fontFamily = f.css;
+        btn.className = 'font-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition';
+        btn.addEventListener('click', () => {
+          state.fontId = f.id;
+          syncActiveButtons();
+          renderTree();
+        });
+        quickFontBar.appendChild(btn);
+      });
+
+      // 2. Chấm màu nhanh kiểu IG + Lưới màu trong Drawer
+      const quickColorBar = document.getElementById('quickColorBar');
+      const drawerColorGrid = document.getElementById('drawerColorGrid');
+      quickColorBar.innerHTML = '';
+      drawerColorGrid.innerHTML = '';
+
+      COLOR_THEMES.forEach(c => {
+        // Chấm tròn dưới đáy Story
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.dataset.color = c.id;
+        dot.title = c.name;
+        dot.className = 'color-dot w-6 h-6 rounded-full border-2 shrink-0 transition transform';
+        dot.style.background = c.dot;
+        dot.addEventListener('click', () => {
+          state.colorId = c.id;
+          syncActiveButtons();
+          renderTree();
+        });
+        quickColorBar.appendChild(dot);
+
+        // Nút thẻ trong Drawer
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.dataset.color = c.id;
+        card.className = 'color-card flex items-center gap-2 p-2 rounded-xl border text-[11px] font-semibold transition';
+        card.innerHTML = `<span class="w-4 h-4 rounded-full shrink-0 border border-white/30" style="background:${c.dot}"></span><span class="truncate">${c.name}</span>`;
+        card.addEventListener('click', () => {
+          state.colorId = c.id;
+          syncActiveButtons();
+          renderTree();
+        });
+        drawerColorGrid.appendChild(card);
+      });
+
+      // 3. Lưới chọn 8 loại quà tùy biến
+      const giftGrid = document.getElementById('giftPickerGrid');
+      giftGrid.innerHTML = '';
+      GIFT_CATALOG.forEach(g => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.gift = g.id;
+        btn.className = 'gift-picker-btn flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition active:scale-95';
+        btn.innerHTML = `
+          <div class="w-10 h-10 rounded-xl bg-black/30 flex items-center justify-center shrink-0 overflow-hidden p-1">${g.svg}</div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-bold text-white leading-tight truncate">${g.name}</p>
+            <p class="gift-status-text text-[10px] mt-0.5 font-semibold"></p>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          const idx = state.selectedGifts.indexOf(g.id);
+          if (idx >= 0) {
+            state.selectedGifts.splice(idx, 1);
+          } else {
+            state.selectedGifts.push(g.id);
+          }
+          syncActiveButtons();
+          renderGiftsOnStage();
+        });
+        giftGrid.appendChild(btn);
+      });
+
+      // 4. Danh sách 6 bài nhạc Giáng Sinh
+      const trackList = document.getElementById('musicTrackList');
+      trackList.innerHTML = '';
+      BUILTIN_TRACKS.forEach((t, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.track = t.id;
+        btn.className = 'track-item-btn w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border text-left transition hover:bg-white/10';
+        btn.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-[11px] font-bold text-emerald-300 shrink-0">${i + 1}</span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${t.title}</p>
+              <p class="text-[10px] text-slate-400 truncate">${t.subtitle}</p>
+            </div>
+          </div>
+          <span class="text-xs text-emerald-300 shrink-0">♫</span>
+        `;
+        btn.addEventListener('click', () => {
+          // Chọn bài có sẵn sẽ tạm ưu tiên phát bài này thay cho file custom
+          if (state.customAudioUrl) {
+            customAudioEl.pause();
+            URL.revokeObjectURL(state.customAudioUrl);
+            state.customAudioUrl = null;
+            state.customAudioTitle = '';
+            document.getElementById('customAudioName').textContent = 'Đang dùng hộp nhạc có sẵn — bạn có thể chọn file khác bất cứ lúc nào.';
+            document.getElementById('btnClearCustomAudio').classList.add('hidden');
+          }
+          state.trackId = t.id;
+          noteIndex = 0;
+          startMusic();
+          showToast(`🎵 Đang phát: ${t.title}`);
+        });
+        trackList.appendChild(btn);
+      });
+
+      syncActiveButtons();
+    }
+
+    function syncActiveButtons() {
+      // Phông chữ
+      document.querySelectorAll('.font-chip').forEach(btn => {
+        const active = btn.dataset.font === state.fontId;
+        btn.className = active
+          ? 'font-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-white bg-white text-slate-950 shadow transition'
+          : 'font-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-white/25 bg-black/35 text-white hover:bg-white/15 transition';
+      });
+
+      // Màu sắc
+      document.querySelectorAll('.color-dot').forEach(dot => {
+        const active = dot.dataset.color === state.colorId;
+        dot.classList.toggle('border-white', active);
+        dot.classList.toggle('scale-115', active);
+        dot.classList.toggle('border-white/30', !active);
+      });
+      document.querySelectorAll('.color-card').forEach(card => {
+        const active = card.dataset.color === state.colorId;
+        card.className = active
+          ? 'color-card flex items-center gap-2 p-2 rounded-xl border border-emerald-400 bg-emerald-500/20 text-white text-[11px] font-semibold transition'
+          : 'color-card flex items-center gap-2 p-2 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 text-[11px] font-semibold transition';
+      });
+
+      // Kiểu xếp chữ
+      document.querySelectorAll('.dir-btn').forEach(btn => {
+        const active = btn.dataset.dir === state.direction;
+        btn.className = active
+          ? 'dir-btn py-2 px-3 rounded-xl text-xs font-semibold border border-emerald-400 bg-emerald-500/20 text-emerald-200 transition'
+          : 'dir-btn py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition';
+      });
+
+      // Nền cảnh
+      document.querySelectorAll('.bg-btn').forEach(btn => {
+        const active = !state.customBgUrl && btn.dataset.bg === state.bgId;
+        btn.className = active
+          ? 'bg-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-emerald-400 bg-emerald-500/20 text-white transition'
+          : 'bg-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition';
+      });
+
+      // Quà Giáng Sinh
+      document.querySelectorAll('.gift-picker-btn').forEach(btn => {
+        const selected = state.selectedGifts.includes(btn.dataset.gift);
+        btn.className = selected
+          ? 'gift-picker-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-emerald-400 bg-emerald-500/20 text-left transition active:scale-95'
+          : 'gift-picker-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-left opacity-70 transition active:scale-95';
+        const statusEl = btn.querySelector('.gift-status-text');
+        if (statusEl) {
+          statusEl.textContent = selected ? '✓ Đang bày dưới cây' : '+ Chạm để thêm';
+          statusEl.className = selected
+            ? 'gift-status-text text-[10px] mt-0.5 font-semibold text-emerald-300'
+            : 'gift-status-text text-[10px] mt-0.5 font-semibold text-slate-400';
+        }
+      });
+
+      document.getElementById('textBoxBadge').textContent = TEXT_BOX_MODES[state.textBoxIndex].badge;
+
+      // Tỷ lệ xuất ảnh PNG (16:9 / 9:16)
+      document.querySelectorAll('.ratio-btn').forEach(btn => {
+        const active = btn.dataset.ratio === state.exportRatio;
+        btn.className = active
+          ? 'ratio-btn py-2 px-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-200 transition'
+          : 'ratio-btn py-2 px-2.5 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 transition';
+      });
+      document.getElementById('exportBtnLabel').textContent = state.exportRatio === '16:9'
+        ? '⬇️ Tải ảnh PNG 16:9 (1920×1080)'
+        : '⬇️ Tải ảnh PNG 9:16 (1080×1920)';
+
+      updateMusicUI();
+    }
+
+    /*************************************************************************
+     * 7. XUẤT ẢNH PNG SẮC NÉT (16:9 1920×1080 HOẶC 9:16 1080×1920)
+     *************************************************************************/
+    function svgToImage(svgMarkup) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+    }
+
+    async function exportStoryPNG() {
+      const isWide = state.exportRatio === '16:9';
+      const W = isWide ? 1920 : 1080;
+      const H = isWide ? 1080 : 1920;
+      showToast(`⏳ Đang kết xuất ảnh ${state.exportRatio} (${W}×${H})...`);
+
+      try {
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // 1. Background
-        if (state.customBgImageObj) {
-          const img = state.customBgImageObj;
-          const imgRatio = img.width / img.height;
-          const canvasRatio = W / H;
-          let drawW, drawH, offsetX, offsetY;
-          if (imgRatio > canvasRatio) {
-            drawH = H;
-            drawW = H * imgRatio;
-            offsetX = (W - drawW) / 2;
-            offsetY = 0;
-          } else {
-            drawW = W;
-            drawH = W / imgRatio;
-            offsetX = 0;
-            offsetY = (H - drawH) / 2;
-          }
-          ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        // 1. Vẽ nền
+        if (state.customBgUrl) {
+          const img = document.getElementById('customBgImg');
+          const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+          const dw = img.naturalWidth * scale;
+          const dh = img.naturalHeight * scale;
+          ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          const scrim = ctx.createLinearGradient(0, 0, 0, H);
+          scrim.addColorStop(0, 'rgba(0,0,0,0.42)');
+          scrim.addColorStop(0.5, 'rgba(0,0,0,0.18)');
+          scrim.addColorStop(1, 'rgba(0,0,0,0.58)');
+          ctx.fillStyle = scrim;
+          ctx.fillRect(0, 0, W, H);
         } else {
-          // Built-in background gradients
-          const grad = ctx.createLinearGradient(0, 0, 0, H);
-          if (state.scene === 'village') {
-            grad.addColorStop(0, '#050a18');
-            grad.addColorStop(0.45, '#0b1630');
-            grad.addColorStop(0.75, '#142548');
-            grad.addColorStop(1, '#1b3158');
-          } else if (state.scene === 'aurora') {
-            grad.addColorStop(0, '#030712');
-            grad.addColorStop(0.45, '#071426');
-            grad.addColorStop(0.8, '#0c2238');
-            grad.addColorStop(1, '#102a42');
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          if (state.bgId === 'aurora') {
+            g.addColorStop(0, '#020612'); g.addColorStop(0.5, '#07162b'); g.addColorStop(1, '#10304c');
+          } else if (state.bgId === 'rose') {
+            g.addColorStop(0, '#13071d'); g.addColorStop(0.5, '#2b1240'); g.addColorStop(1, '#1d0c2e');
+          } else if (state.bgId === 'minimal') {
+            g.addColorStop(0, '#040711'); g.addColorStop(0.5, '#132242'); g.addColorStop(1, '#040711');
           } else {
-            grad.addColorStop(0, '#040711');
-            grad.addColorStop(0.5, '#0c1833');
-            grad.addColorStop(1, '#040711');
+            g.addColorStop(0, '#050a19'); g.addColorStop(0.45, '#0d1a38'); g.addColorStop(1, '#1f3968');
           }
-          ctx.fillStyle = grad;
+          ctx.fillStyle = g;
           ctx.fillRect(0, 0, W, H);
 
-          // Aurora ribbons in export
-          if (state.scene === 'aurora') {
-            const a1 = ctx.createRadialGradient(W * 0.3, H * 0.28, 20, W * 0.3, H * 0.28, 420);
-            a1.addColorStop(0, 'rgba(16, 185, 129, 0.42)');
-            a1.addColorStop(1, 'rgba(16, 185, 129, 0)');
-            ctx.fillStyle = a1;
-            ctx.fillRect(0, 0, W, H);
-
-            const a2 = ctx.createRadialGradient(W * 0.72, H * 0.24, 20, W * 0.72, H * 0.24, 380);
-            a2.addColorStop(0, 'rgba(168, 85, 247, 0.32)');
-            a2.addColorStop(1, 'rgba(168, 85, 247, 0)');
-            ctx.fillStyle = a2;
-            ctx.fillRect(0, 0, W, H);
+          if (state.bgId === 'aurora') {
+            const a1 = ctx.createRadialGradient(W * 0.28, H * 0.3, 40, W * 0.28, H * 0.3, W * 0.42);
+            a1.addColorStop(0, 'rgba(16,185,129,0.45)'); a1.addColorStop(1, 'transparent');
+            ctx.fillStyle = a1; ctx.fillRect(0, 0, W, H);
+            const a2 = ctx.createRadialGradient(W * 0.74, H * 0.28, 40, W * 0.74, H * 0.28, W * 0.38);
+            a2.addColorStop(0, 'rgba(56,189,248,0.38)'); a2.addColorStop(1, 'transparent');
+            ctx.fillStyle = a2; ctx.fillRect(0, 0, W, H);
+          } else if (state.bgId === 'village') {
+            const lamp1 = ctx.createRadialGradient(W * 0.31, H * 0.72, 20, W * 0.31, H * 0.72, 300);
+            lamp1.addColorStop(0, 'rgba(255,210,110,0.34)'); lamp1.addColorStop(1, 'transparent');
+            ctx.fillStyle = lamp1; ctx.fillRect(0, 0, W, H);
+            const lamp2 = ctx.createRadialGradient(W * 0.7, H * 0.7, 20, W * 0.7, H * 0.7, 320);
+            lamp2.addColorStop(0, 'rgba(255,210,110,0.36)'); lamp2.addColorStop(1, 'transparent');
+            ctx.fillStyle = lamp2; ctx.fillRect(0, 0, W, H);
           }
-
-          // Stars
-          for (const s of starPositions) {
-            ctx.beginPath();
-            ctx.arc((s.x / 100) * W, (s.y / 100) * H, s.size * 1.1, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-            ctx.fill();
-          }
-
-          // Streetlamp warm halo (village preset)
-          if (state.scene === 'village') {
-            const lampX = W * 0.78;
-            const lampY = H * 0.68;
-            const halo = ctx.createRadialGradient(lampX, lampY, 8, lampX, lampY, 220);
-            halo.addColorStop(0, 'rgba(253, 230, 138, 0.9)');
-            halo.addColorStop(0.3, 'rgba(245, 158, 11, 0.35)');
-            halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
-            ctx.fillStyle = halo;
-            ctx.fillRect(0, 0, W, H);
-
-            // Lamp post
-            ctx.fillStyle = '#09101f';
-            ctx.fillRect(lampX - 4, lampY + 14, 8, 280);
-            ctx.fillStyle = '#fef08a';
-            ctx.fillRect(lampX - 11, lampY - 8, 22, 22);
-          }
-
-          // Snowy ground bank
-          const groundGrad = ctx.createLinearGradient(0, H * 0.84, 0, H);
-          groundGrad.addColorStop(0, '#dbeafe');
-          groundGrad.addColorStop(1, '#93c5fd');
-          ctx.beginPath();
-          ctx.moveTo(0, H * 0.88);
-          ctx.quadraticCurveTo(W * 0.3, H * 0.83, W * 0.62, H * 0.87);
-          ctx.quadraticCurveTo(W * 0.85, H * 0.9, W, H * 0.85);
-          ctx.lineTo(W, H);
-          ctx.lineTo(0, H);
-          ctx.closePath();
-          ctx.fillStyle = groundGrad;
-          ctx.fill();
         }
 
-        // Dark overlay
-        ctx.fillStyle = `rgba(4, 8, 20, ${state.overlayOpacity})`;
-        ctx.fillRect(0, 0, W, H);
-
-        // 2. Fairy Lights along top
-        ctx.beginPath();
-        ctx.moveTo(0, 26);
-        ctx.quadraticCurveTo(W * 0.5, 110, W, 26);
-        ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        const bulbCount = 16;
-        for (let i = 1; i < bulbCount; i++) {
-          const t = i / bulbCount;
-          const bx = t * W;
-          const by = (1 - t) * (1 - t) * 26 + 2 * (1 - t) * t * 110 + t * t * 26;
-          const col = fairyColors[i % fairyColors.length];
-
-          ctx.save();
-          ctx.shadowColor = col;
-          ctx.shadowBlur = 22;
-          ctx.fillStyle = col;
+        // 2. Vẽ sao nền
+        starPositions.forEach(s => {
           ctx.beginPath();
-          ctx.ellipse(bx, by + 8, 7, 10, 0, 0, Math.PI * 2);
+          ctx.arc((s.x / 100) * W, (s.y / 100) * H, s.size * 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.78)';
+          ctx.fill();
+        });
+
+        // 3. Vẽ tuyết
+        if (state.showSnow) {
+          const flakeCount = isWide ? 140 : 110;
+          for (let i = 0; i < flakeCount; i++) {
+            ctx.beginPath();
+            ctx.arc(Math.random() * W, Math.random() * H, 2 + Math.random() * 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${0.25 + Math.random() * 0.55})`;
+            ctx.fill();
+          }
+        }
+
+        // 4. Vẽ dây đèn nháy trên đầu
+        if (state.showLights) {
+          const baseY = isWide ? 62 : 120;
+          ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, baseY);
+          ctx.quadraticCurveTo(W * 0.25, baseY + 65, W * 0.5, baseY + 20);
+          ctx.quadraticCurveTo(W * 0.75, baseY - 25, W, baseY + 18);
+          ctx.stroke();
+
+          const bulbColors = ['#f87171', '#facc15', '#4ade80', '#38bdf8', '#f472b6', '#fb923c'];
+          const bulbCount = isWide ? 19 : 13;
+          for (let i = 0; i < bulbCount; i++) {
+            const t = (i + 0.5) / bulbCount;
+            const bx = t * W;
+            const by = baseY + 26 + Math.sin(t * Math.PI * 2) * 26;
+            const col = bulbColors[i % bulbColors.length];
+            ctx.save();
+            ctx.shadowColor = col;
+            ctx.shadowBlur = 24;
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.arc(bx, by, isWide ? 10 : 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // 5. Tính toán vị trí & cỡ chữ cây thông cân đối theo 16:9 hoặc 9:16
+        const lines = buildTreeLines(state.name, state.direction);
+        const fontObj = FONTS.find(f => f.id === state.fontId) || FONTS[0];
+        const theme = COLOR_THEMES.find(c => c.id === state.colorId) || COLOR_THEMES[0];
+        const boxMode = TEXT_BOX_MODES[state.textBoxIndex];
+
+        const maxLen = Math.max(...lines.map(l => splitGraphemes(l).length), 1);
+        const usableTreeH = isWide ? 540 : 1060;
+        const usableTreeW = isWide ? 1480 : 940;
+        const basePx = state.fontSize * (isWide ? 1.85 : 2.3);
+        const pxSize = Math.max(24, Math.round(Math.min(
+          basePx,
+          usableTreeH / (lines.length * 1.18),
+          usableTreeW / (maxLen * 0.65)
+        )));
+        const lineHeight = Math.round(pxSize * 1.18);
+        const totalTreeH = lines.length * lineHeight;
+        const startY = isWide
+          ? Math.max(195, Math.round((H - totalTreeH - 210) / 2) + 45)
+          : Math.max(330, Math.round((H - totalTreeH - 360) / 2) + 80);
+
+        // Ngôi sao đỉnh cây
+        if (state.showStar) {
+          const starR = isWide ? 38 : 52;
+          ctx.save();
+          ctx.translate(W / 2, startY - (isWide ? 54 : 72));
+          ctx.shadowColor = '#facc15';
+          ctx.shadowBlur = 35;
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? starR : starR * 0.43;
+            const a = (Math.PI / 5) * i - Math.PI / 2;
+            if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.closePath();
           ctx.fill();
           ctx.restore();
         }
 
-        // 3. Snowflakes
-        if (state.snowEnabled) {
-          for (let i = 0; i < 95; i++) {
-            const sx = Math.random() * W;
-            const sy = Math.random() * H;
-            const sr = 1.5 + Math.random() * 4;
-            ctx.beginPath();
-            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(240, 249, 255, ${0.3 + Math.random() * 0.6})`;
-            ctx.fill();
-          }
-        }
-
-        // 4. Tree Layout Calculation
-        const rows = buildTreeRows(state.name, state.mode);
-        const maxTreeH = H * 0.54;
-        const desiredSize = state.fontSize * 1.65;
-        const rowH = Math.min(desiredSize * 1.18, maxTreeH / Math.max(rows.length, 1));
-        const exportFontSize = Math.round(rowH / 1.18);
-
-        const totalContentH = 74 + rows.length * rowH + 95 + (state.caption.trim() ? 65 : 0);
-        let cursorY = Math.max(150, (H - totalContentH) / 2);
-
-        // 5. Golden Star
-        drawStarOnCanvas(ctx, W / 2, cursorY + 32, 5, 36, 16);
-        cursorY += 86;
-
-        // 6. Tree Rows
-        const glowFactor = state.glow / 100;
-        const glowColor = state.theme === 'gold'
-          ? 'rgba(251, 191, 36, 0.85)'
-          : state.theme === 'frost'
-            ? 'rgba(103, 232, 249, 0.85)'
-            : 'rgba(52, 211, 153, 0.85)';
-
-        ctx.font = `700 ${exportFontSize}px ${state.font}`;
+        // Các tầng chữ cây thông
+        ctx.font = fontObj.canvas.replace('{size}', pxSize);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+        const glowFactor = state.glow / 100;
 
-        rows.forEach((rowText, rowIdx) => {
-          const y = cursorY + rowIdx * rowH + rowH / 2;
-          const baseColor = getRowBaseColor(state.theme, rowIdx, rows.length);
+        lines.forEach((line, idx) => {
+          const y = startY + idx * lineHeight;
+          const textW = ctx.measureText(line).width;
 
-          if (state.theme === 'lights') {
-            const chars = Array.from(rowText);
-            const totalW = ctx.measureText(rowText).width;
-            let curX = W / 2 - totalW / 2;
+          if (boxMode.id !== 'none') {
+            const padX = isWide ? 22 : 28;
+            const boxH = pxSize * 1.08;
+            const bx = W / 2 - textW / 2 - padX;
+            const by = y - boxH / 2;
+            const bw = textW + padX * 2;
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(bx, by, bw, boxH, boxMode.id === 'neon' ? 999 : 18);
+            if (boxMode.id === 'glass') {
+              ctx.fillStyle = 'rgba(8, 15, 32, 0.58)';
+              ctx.fill();
+            } else if (boxMode.id === 'frost') {
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.93)';
+              ctx.fill();
+            } else if (boxMode.id === 'neon') {
+              ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+              ctx.strokeStyle = 'rgba(110, 231, 183, 0.55)';
+              ctx.lineWidth = 3;
+              ctx.fill();
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          if (theme.isRainbow) {
+            const chars = splitGraphemes(line);
+            let curX = W / 2 - textW / 2;
             ctx.textAlign = 'left';
-
             chars.forEach((ch, cIdx) => {
-              const chW = ctx.measureText(ch).width;
-              const isOrn = ch !== ' ' && isOrnamentPosition(rowIdx, cIdx);
-              const fillCol = isOrn ? getOrnamentColor(rowIdx, cIdx) : baseColor;
-
+              const cw = ctx.measureText(ch).width;
+              const col = ORNAMENT_PALETTE[(idx + cIdx) % ORNAMENT_PALETTE.length];
               ctx.save();
-              ctx.lineWidth = Math.max(3, exportFontSize * 0.08);
-              ctx.strokeStyle = 'rgba(5, 10, 24, 0.8)';
-              ctx.strokeText(ch, curX, y);
-
-              ctx.shadowColor = isOrn ? fillCol : glowColor;
-              ctx.shadowBlur = 18 * glowFactor;
-              ctx.fillStyle = fillCol;
+              if (glowFactor > 0 && boxMode.id !== 'frost') {
+                ctx.shadowColor = col;
+                ctx.shadowBlur = 18 * glowFactor;
+              }
+              if (boxMode.id !== 'frost') {
+                ctx.lineWidth = 3.5;
+                ctx.strokeStyle = 'rgba(5,10,24,0.7)';
+                ctx.strokeText(ch, curX, y);
+              }
+              ctx.fillStyle = col;
               ctx.fillText(ch, curX, y);
               ctx.restore();
-
-              curX += chW;
+              curX += cw;
             });
             ctx.textAlign = 'center';
           } else {
+            const t = lines.length > 1 ? idx / (lines.length - 1) : 1;
+            const r = lerp(theme.top[0], theme.bot[0], t);
+            const gVal = lerp(theme.top[1], theme.bot[1], t);
+            const b = lerp(theme.top[2], theme.bot[2], t);
             ctx.save();
-            ctx.lineWidth = Math.max(3, exportFontSize * 0.08);
-            ctx.strokeStyle = 'rgba(5, 10, 24, 0.8)';
-            ctx.strokeText(rowText, W / 2, y);
-
-            ctx.shadowColor = glowColor;
-            ctx.shadowBlur = 20 * glowFactor;
-            ctx.fillStyle = baseColor;
-            ctx.fillText(rowText, W / 2, y);
+            if (boxMode.id === 'frost') {
+              ctx.fillStyle = `rgb(${Math.max(15, theme.bot[0] - 35)}, ${Math.max(15, theme.bot[1] - 35)}, ${Math.max(15, theme.bot[2] - 35)})`;
+            } else {
+              if (glowFactor > 0) {
+                ctx.shadowColor = theme.glow;
+                ctx.shadowBlur = 22 * glowFactor;
+              }
+              ctx.lineWidth = 3.5;
+              ctx.strokeStyle = 'rgba(5,10,24,0.72)';
+              ctx.strokeText(line, W / 2, y);
+              ctx.fillStyle = `rgb(${r},${gVal},${b})`;
+            }
+            ctx.fillText(line, W / 2, y);
             ctx.restore();
           }
         });
 
-        cursorY += rows.length * rowH + 18;
-
-        // 7. Trunk & Decorations
-        const trunkW = 54;
-        const trunkH = 68;
-        const trunkGrad = ctx.createLinearGradient(W / 2 - trunkW / 2, 0, W / 2 + trunkW / 2, 0);
-        trunkGrad.addColorStop(0, '#5c3317');
-        trunkGrad.addColorStop(0.4, '#8b4c24');
-        trunkGrad.addColorStop(1, '#4a2610');
-        ctx.fillStyle = trunkGrad;
-        roundRect(ctx, W / 2 - trunkW / 2, cursorY, trunkW, trunkH, 8);
+        // 6. Vẽ thân cây
+        const trunkY = startY + totalTreeH - pxSize * 0.22;
+        const trunkW = isWide ? 60 : 78;
+        const trunkH = isWide ? 66 : 92;
+        const tg = ctx.createLinearGradient(W / 2 - trunkW / 2, 0, W / 2 + trunkW / 2, 0);
+        tg.addColorStop(0, '#5c2e14'); tg.addColorStop(0.5, '#8c4a22'); tg.addColorStop(1, '#4a230e');
+        ctx.fillStyle = tg;
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - trunkW / 2, trunkY, trunkW, trunkH, 10);
         ctx.fill();
 
-        if (state.decorEnabled) {
-          // Red gift on left
-          const gx = W / 2 - trunkW / 2 - 76;
-          const gy = cursorY + 18;
-          ctx.fillStyle = '#dc2626';
-          roundRect(ctx, gx, gy, 52, 50, 6);
-          ctx.fill();
-          ctx.fillStyle = '#fbbf24';
-          ctx.fillRect(gx + 21, gy, 10, 50);
-          ctx.fillRect(gx, gy + 20, 52, 9);
+        // 7. Vẽ các món quà người dùng đã chọn
+        if (state.selectedGifts.length > 0) {
+          const giftImgs = await Promise.all(
+            state.selectedGifts.map(id => {
+              const gItem = GIFT_CATALOG.find(x => x.id === id);
+              return gItem ? svgToImage(gItem.svg) : Promise.resolve(null);
+            })
+          );
+          const validImgs = giftImgs.filter(Boolean);
+          const gSize = Math.round((isWide ? 96 : 125) * (state.giftScale / 100));
+          const maxPerRow = isWide ? 8 : 4;
+          const rowsCount = Math.ceil(validImgs.length / maxPerRow);
 
-          // Mini snowman on right
-          const sx = W / 2 + trunkW / 2 + 54;
-          const sy = cursorY + 42;
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(sx, sy, 24, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(sx, sy - 30, 16, 0, Math.PI * 2); ctx.fill();
-          // Scarf
-          ctx.fillStyle = '#dc2626';
-          roundRect(ctx, sx - 15, sy - 18, 30, 7, 3);
-          ctx.fill();
-          // Hat
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(sx - 15, sy - 46, 30, 4);
-          ctx.fillRect(sx - 10, sy - 60, 20, 14);
-          // Carrot nose
-          ctx.fillStyle = '#f97316';
-          ctx.beginPath();
-          ctx.moveTo(sx, sy - 30);
-          ctx.lineTo(sx + 13, sy - 27);
-          ctx.lineTo(sx, sy - 25);
-          ctx.closePath();
-          ctx.fill();
+          for (let r = 0; r < rowsCount; r++) {
+            const slice = validImgs.slice(r * maxPerRow, (r + 1) * maxPerRow);
+            const gap = isWide ? 18 : 22;
+            const rowW = slice.length * gSize + (slice.length - 1) * gap;
+            const gxStart = (W - rowW) / 2;
+            const gy = trunkY + trunkH - 18 + r * (gSize * 0.85);
+            slice.forEach((im, idx) => {
+              ctx.save();
+              ctx.shadowColor = 'rgba(0,0,0,0.45)';
+              ctx.shadowBlur = 18;
+              ctx.shadowOffsetY = 10;
+              ctx.drawImage(im, gxStart + idx * (gSize + gap), gy, gSize, gSize);
+              ctx.restore();
+            });
+          }
         }
 
-        cursorY += trunkH + 46;
-
-        // 8. Caption
+        // 8. Lời chúc dưới đáy
         if (state.caption.trim()) {
           ctx.save();
-          ctx.font = `700 34px ${state.font}`;
+          ctx.font = `700 ${isWide ? 32 : 38}px 'Be Vietnam Pro', sans-serif`;
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.92)';
+          ctx.shadowColor = 'rgba(0,0,0,0.6)';
+          ctx.shadowBlur = 12;
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#fef3c7';
-          ctx.shadowColor = 'rgba(251, 191, 36, 0.65)';
-          ctx.shadowBlur = 16;
-          ctx.fillText(state.caption.trim(), W / 2, cursorY);
+          ctx.fillText(state.caption.trim(), W / 2, H - (isWide ? 52 : 145));
           ctx.restore();
         }
 
-        // Download
+        // Tải file PNG về máy
         const link = document.createElement('a');
-        link.download = `cay-thong-${normalizeText(state.name).replace(/\s+/g, '-').toLowerCase() || 'giang-sinh'}.png`;
+        const safeFile = (state.name.trim() || 'cay-thong').toLowerCase().replace(/\s+/g, '-');
+        const tag = isWide ? '16x9' : '9x16';
+        link.download = `cay-thong-${tag}-${safeFile}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
-        showToast('🎉 Đã tải ảnh cây thông PNG thành công!');
+        showToast(`✅ Đã tải ảnh ${state.exportRatio} (${W}×${H}) thành công!`);
       } catch (err) {
-        console.error(err);
-        showToast('Không thể xuất ảnh, vui lòng thử lại.');
+        showToast('Có lỗi khi xuất ảnh, bạn thử lại nhé!');
       }
     }
-
-    function drawStarOnCanvas(ctx, cx, cy, spikes, outerR, innerR) {
-      let rot = (Math.PI / 2) * 3;
-      const step = Math.PI / spikes;
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - outerR);
-      for (let i = 0; i < spikes; i++) {
-        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-        rot += step;
-        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-        rot += step;
-      }
-      ctx.closePath();
-      ctx.shadowColor = 'rgba(250, 204, 21, 0.95)';
-      ctx.shadowBlur = 28;
-      ctx.fillStyle = '#facc15';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#fef08a';
-      ctx.stroke();
-      ctx.restore();
+    function setDrawerOpen(open) {
+      state.drawerOpen = open;
+      const drawer = document.getElementById('editorDrawer');
+      drawer.classList.toggle('editor-drawer-hidden', !open);
+      document.body.classList.toggle('drawer-is-open', open);
+      // Tính lại cỡ chữ cây thông sau khi khung dịch chuyển trên desktop
+      setTimeout(() => {
+        resizeSnowCanvas();
+        renderTree();
+      }, 330);
     }
 
-    function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
+    function openDrawerTab(tabName) {
+      setDrawerOpen(true);
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'tab-btn py-1.5 rounded-lg bg-emerald-500 text-slate-950 transition'
+          : 'tab-btn py-1.5 rounded-lg text-slate-300 hover:bg-white/10 transition';
+      });
     }
 
-    // ================= EVENT LISTENERS =================
-    nameInput.addEventListener('input', (e) => {
-      state.name = e.target.value;
-      renderTree(true);
-    });
+    // Hiệu ứng thả tim bay lên khi bấm nút hoặc chạm đúp vào cây thông
+    function spawnHeartAt(clientX, clientY) {
+      const stage = document.getElementById('storyFrame');
+      const rect = stage.getBoundingClientRect();
+      const x = typeof clientX === 'number'
+        ? clientX - rect.left
+        : rect.width * (0.42 + Math.random() * 0.16);
+      const y = typeof clientY === 'number'
+        ? clientY - rect.top
+        : rect.height * (0.42 + Math.random() * 0.16);
 
-    captionInput.addEventListener('input', (e) => {
-      state.caption = e.target.value;
-      renderTree(false);
-    });
+      const heart = document.createElement('div');
+      heart.className = 'ig-heart-pop text-4xl sm:text-5xl select-none';
+      heart.textContent = ['❤️', '💖', '🎄', '✨'][Math.floor(Math.random() * 4)];
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      stage.appendChild(heart);
+      setTimeout(() => heart.remove(), 1100);
+    }
 
-    // Mode buttons
-    document.querySelectorAll('.mode-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.mode = btn.dataset.mode;
-        document.querySelectorAll('.mode-btn').forEach((b) => {
-          const active = b.dataset.mode === state.mode;
-          b.className = `mode-btn px-2.5 py-2 rounded-xl font-semibold border transition cursor-pointer ${
-            active
-              ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
-              : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
-          }`;
-        });
-        renderTree(true);
+    function bindEvents() {
+      // Chuyển tab trong Drawer
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => openDrawerTab(btn.dataset.tab));
       });
-    });
 
-    // Theme buttons
-    document.querySelectorAll('.theme-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.theme = btn.dataset.theme;
-        document.querySelectorAll('.theme-btn').forEach((b) => {
-          const active = b.dataset.theme === state.theme;
-          b.classList.toggle('bg-emerald-500/25', active);
-          b.classList.toggle('border-emerald-400', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('bg-white/5', !active);
-          b.classList.toggle('border-white/10', !active);
-          b.classList.toggle('text-slate-300', !active);
-        });
-        renderTree(false);
+      // Đồng bộ trạng thái đóng/mở bảng tùy chỉnh lúc khởi tạo
+      const drawer = document.getElementById('editorDrawer');
+      drawer.classList.toggle('editor-drawer-hidden', !state.drawerOpen);
+      document.body.classList.toggle('drawer-is-open', state.drawerOpen);
+
+      document.getElementById('btnOpenEditor').addEventListener('click', () => {
+        setDrawerOpen(!state.drawerOpen);
       });
-    });
-
-    // Font selector
-    fontSelect.addEventListener('change', (e) => {
-      state.font = e.target.value;
-      renderTree(false);
-    });
-
-    // Sliders
-    fontSizeSlider.addEventListener('input', (e) => {
-      state.fontSize = Number(e.target.value);
-      fontSizeVal.textContent = `${state.fontSize}px`;
-      renderTree(false);
-    });
-
-    glowSlider.addEventListener('input', (e) => {
-      state.glow = Number(e.target.value);
-      glowVal.textContent = `${state.glow}%`;
-      renderTree(false);
-    });
-
-    overlaySlider.addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      state.overlayOpacity = val / 100;
-      overlayVal.textContent = `${val}%`;
-      applyScene();
-    });
-
-    // Scene buttons
-    document.querySelectorAll('.scene-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.scene = btn.dataset.scene;
-        state.customBgUrl = null;
-        state.customBgImageObj = null;
-        bgUpload.value = '';
-        document.querySelectorAll('.scene-btn').forEach((b) => {
-          const active = b.dataset.scene === state.scene;
-          b.className = `scene-btn px-2 py-2 rounded-xl font-medium border transition cursor-pointer text-[11px] ${
-            active
-              ? 'bg-amber-500/20 border-amber-400 text-amber-200'
-              : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
-          }`;
-        });
-        applyScene();
+      document.getElementById('btnCloseEditor').addEventListener('click', () => {
+        setDrawerOpen(false);
       });
-    });
 
-    // Custom background upload
-    bgUpload.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.customBgUrl = ev.target.result;
-        const img = new Image();
-        img.onload = () => {
-          state.customBgImageObj = img;
-          applyScene();
-          showToast('📷 Đã áp dụng ảnh nền của bạn!');
-        };
-        img.src = state.customBgUrl;
-      };
-      reader.readAsDataURL(file);
-    });
+      // Lối tắt Quà & Nhạc từ thanh công cụ dưới đáy
+      document.getElementById('btnJumpGifts').addEventListener('click', () => openDrawerTab('gifts'));
+      document.getElementById('btnJumpMusic').addEventListener('click', () => openDrawerTab('music'));
 
-    clearCustomBgBtn.addEventListener('click', () => {
-      state.customBgUrl = null;
-      state.customBgImageObj = null;
-      bgUpload.value = '';
-      applyScene();
-    });
+      // Chọn tỷ lệ tải ảnh PNG (16:9 / 9:16)
+      document.querySelectorAll('.ratio-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.exportRatio = btn.dataset.ratio;
+          syncActiveButtons();
+        });
+      });
 
-    // Toggles
-    snowToggle.addEventListener('change', (e) => {
-      state.snowEnabled = e.target.checked;
-    });
+      // Chế độ Clean View để chụp màn hình
+      document.getElementById('btnCleanView').addEventListener('click', () => {
+        state.cleanMode = true;
+        document.getElementById('storyFrame').classList.add('clean-mode');
+        setDrawerOpen(false);
+        document.getElementById('btnExitClean').classList.remove('hidden');
+        showToast('Đã ẩn nút — sẵn sàng chụp màn hình 📸');
+      });
+      document.getElementById('btnExitClean').addEventListener('click', () => {
+        state.cleanMode = false;
+        document.getElementById('storyFrame').classList.remove('clean-mode');
+        document.getElementById('btnExitClean').classList.add('hidden');
+      });
 
-    decorToggle.addEventListener('change', (e) => {
-      state.decorEnabled = e.target.checked;
-      renderTree(false);
-    });
+      // Nhập tên, lời chúc
+      document.getElementById('nameInput').addEventListener('input', (e) => {
+        state.name = e.target.value;
+        renderTree();
+      });
+      document.getElementById('captionInput').addEventListener('input', (e) => {
+        state.caption = e.target.value;
+        renderTree();
+      });
 
-    // Drawer toggle
-    toggleDrawerBtn.addEventListener('click', () => {
-      state.drawerOpen = !state.drawerOpen;
-      controlDrawer.classList.toggle('drawer-desktop-hidden', !state.drawerOpen);
-      toggleBtnText.textContent = state.drawerOpen ? 'Ẩn điều khiển' : 'Hiện điều khiển';
-    });
+      // Kiểu xếp xuôi/ngược
+      document.querySelectorAll('.dir-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.direction = btn.dataset.dir;
+          syncActiveButtons();
+          renderTree();
+        });
+      });
 
-    // Actions
-    replayBtn.addEventListener('click', () => renderTree(true));
-    downloadBtn.addEventListener('click', exportPNG);
+      // Nút A chuyển chế độ khung chữ
+      document.getElementById('btnCycleTextBox').addEventListener('click', () => {
+        state.textBoxIndex = (state.textBoxIndex + 1) % TEXT_BOX_MODES.length;
+        syncActiveButtons();
+        renderTree();
+        showToast('Kiểu chữ: ' + TEXT_BOX_MODES[state.textBoxIndex].label);
+      });
 
-    // Music Event Listeners
-    floatingMusicBtn.addEventListener('click', toggleMusic);
-    musicPlayBtn.addEventListener('click', toggleMusic);
+      // Thanh trượt cỡ chữ, độ sáng, cỡ quà
+      document.getElementById('fontSizeRange').addEventListener('input', (e) => {
+        state.fontSize = Number(e.target.value);
+        document.getElementById('fontSizeVal').textContent = state.fontSize + 'px';
+        renderTree();
+      });
+      document.getElementById('glowRange').addEventListener('input', (e) => {
+        state.glow = Number(e.target.value);
+        document.getElementById('glowVal').textContent = state.glow + '%';
+        renderTree();
+      });
+      document.getElementById('giftScaleRange').addEventListener('input', (e) => {
+        state.giftScale = Number(e.target.value);
+        document.getElementById('giftScaleVal').textContent = state.giftScale + '%';
+        renderGiftsOnStage();
+      });
 
-    musicSourceSelect.addEventListener('change', (e) => {
-      state.musicSource = e.target.value;
-      if (state.musicSource === 'local' && !state.localMusicUrl) {
-        musicUpload.click();
-        return;
-      }
-      if (state.musicPlaying) {
+      // Nút chọn nhanh quà (Tất cả / Ngẫu nhiên / Ẩn hết)
+      document.getElementById('btnGiftsAll').addEventListener('click', () => {
+        state.selectedGifts = GIFT_CATALOG.map(g => g.id);
+        syncActiveButtons();
+        renderGiftsOnStage();
+        showToast('🎁 Đã bày cả 8 món quà dưới cây thông!');
+      });
+      document.getElementById('btnGiftsRandom').addEventListener('click', () => {
+        const shuffled = [...GIFT_CATALOG].sort(() => Math.random() - 0.5);
+        const count = 3 + Math.floor(Math.random() * 4);
+        state.selectedGifts = shuffled.slice(0, count).map(g => g.id);
+        syncActiveButtons();
+        renderGiftsOnStage();
+        showToast(`🎲 Đã chọn ngẫu nhiên ${count} món quà!`);
+      });
+      document.getElementById('btnGiftsClear').addEventListener('click', () => {
+        state.selectedGifts = [];
+        syncActiveButtons();
+        renderGiftsOnStage();
+      });
+
+      // Điều khiển nhạc
+      document.getElementById('igMusicPill').addEventListener('click', toggleMusic);
+      document.getElementById('btnTogglePlay').addEventListener('click', toggleMusic);
+
+      document.getElementById('volumeRange').addEventListener('input', (e) => {
+        state.volume = Number(e.target.value) / 100;
+        document.getElementById('volumeVal').textContent = e.target.value + '%';
+        customAudioEl.volume = state.volume;
+      });
+
+      // Tự tải nhạc từ máy người dùng
+      document.getElementById('customAudioInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (state.customAudioUrl) URL.revokeObjectURL(state.customAudioUrl);
+        state.customAudioUrl = URL.createObjectURL(file);
+        state.customAudioTitle = file.name.replace(/\.[^/.]+$/, '');
+        customAudioEl.src = state.customAudioUrl;
+        document.getElementById('customAudioName').textContent = 'Đang dùng: ' + file.name;
+        document.getElementById('btnClearCustomAudio').classList.remove('hidden');
         startMusic();
-      } else {
-        updateMusicUI();
-      }
-    });
+        showToast('🎧 Đã tải và phát bài: ' + state.customAudioTitle);
+        e.target.value = '';
+      });
 
-    musicUpload.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (state.localMusicUrl) URL.revokeObjectURL(state.localMusicUrl);
-      state.localMusicUrl = URL.createObjectURL(file);
-      state.localMusicName = file.name;
-      localMusicLabel.textContent = `🎵 ${file.name}`;
-      clearLocalMusicBtn.classList.remove('hidden');
-      state.musicSource = 'local';
-      musicSourceSelect.value = 'local';
-      startMusic();
-      showToast(`🎵 Đang phát: ${file.name}`);
-    });
+      document.getElementById('btnClearCustomAudio').addEventListener('click', () => {
+        customAudioEl.pause();
+        if (state.customAudioUrl) URL.revokeObjectURL(state.customAudioUrl);
+        state.customAudioUrl = null;
+        state.customAudioTitle = '';
+        document.getElementById('customAudioName').textContent = 'Chưa chọn file nào — chọn để phát ngay bài hát yêu thích của bạn.';
+        document.getElementById('btnClearCustomAudio').classList.add('hidden');
+        if (state.isPlaying) {
+          noteIndex = 0;
+          startMusic();
+        } else {
+          updateMusicUI();
+        }
+        showToast('Đã gỡ file nhạc riêng, quay lại hộp nhạc Noel.');
+      });
 
-    clearLocalMusicBtn.addEventListener('click', () => {
-      if (state.localMusicUrl) {
-        URL.revokeObjectURL(state.localMusicUrl);
-        state.localMusicUrl = null;
-      }
-      state.localMusicName = '';
-      musicUpload.value = '';
-      localMusicLabel.textContent = '🎧 Tải nhạc từ máy (.mp3 / .wav)';
-      clearLocalMusicBtn.classList.add('hidden');
-      if (state.musicSource === 'local') {
-        const wasPlaying = state.musicPlaying;
-        stopAllMusic();
-        state.musicSource = 'jingle';
-        musicSourceSelect.value = 'jingle';
-        if (wasPlaying) startMusic();
-      }
-      showToast('Đã xóa file nhạc đã tải lên.');
-    });
+      // Chọn nền cảnh & tải ảnh nền
+      document.querySelectorAll('.bg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bgId = btn.dataset.bg;
+          if (state.customBgUrl) {
+            URL.revokeObjectURL(state.customBgUrl);
+            state.customBgUrl = null;
+            document.getElementById('btnClearBgImg').classList.add('hidden');
+          }
+          syncActiveButtons();
+          applyBackground();
+        });
+      });
 
-    volumeSlider.addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      state.volume = val / 100;
-      volumeVal.textContent = `${val}%`;
-      if (masterGain && audioCtx) {
-        masterGain.gain.setTargetAtTime(state.volume, audioCtx.currentTime, 0.02);
-      }
-      customAudio.volume = state.volume;
-    });
+      document.getElementById('customBgInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (state.customBgUrl) URL.revokeObjectURL(state.customBgUrl);
+        state.customBgUrl = URL.createObjectURL(file);
+        document.getElementById('btnClearBgImg').classList.remove('hidden');
+        syncActiveButtons();
+        applyBackground();
+        showToast('🖼️ Đã cập nhật ảnh nền riêng!');
+        e.target.value = '';
+      });
 
-    customAudio.addEventListener('error', () => {
-      if (state.musicSource === 'local' && state.musicPlaying) {
-        stopAllMusic();
-        showToast('⚠️ File nhạc không hợp lệ hoặc trình duyệt không hỗ trợ định dạng này.');
-      }
-    });
+      document.getElementById('btnClearBgImg').addEventListener('click', () => {
+        if (state.customBgUrl) URL.revokeObjectURL(state.customBgUrl);
+        state.customBgUrl = null;
+        document.getElementById('btnClearBgImg').classList.add('hidden');
+        syncActiveButtons();
+        applyBackground();
+      });
 
-    // Resize listener
-    window.addEventListener('resize', () => {
-      resizeSnowCanvas();
-      renderTree(false);
-    });
+      // Công tắc hiệu ứng
+      document.getElementById('toggleSnow').addEventListener('change', (e) => {
+        state.showSnow = e.target.checked;
+        applyBackground();
+      });
+      document.getElementById('toggleLights').addEventListener('change', (e) => {
+        state.showLights = e.target.checked;
+        applyBackground();
+      });
+      document.getElementById('toggleStar').addEventListener('change', (e) => {
+        state.showStar = e.target.checked;
+        renderTree();
+      });
 
-    // ================= BOOTSTRAP =================
-    window.addEventListener('load', () => {
+      // Tải ảnh PNG
+      document.getElementById('btnExportPNG').addEventListener('click', exportStoryPNG);
+      document.getElementById('btnQuickSave').addEventListener('click', exportStoryPNG);
+
+      // Thả tim bằng nút hoặc chạm đúp vào cây thông
+      document.getElementById('btnIgHeart').addEventListener('click', () => spawnHeartAt());
+      const interactiveZone = document.getElementById('treeInteractiveZone');
+      let lastTap = 0;
+      interactiveZone.addEventListener('dblclick', (e) => spawnHeartAt(e.clientX, e.clientY));
+      interactiveZone.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTap < 300 && e.changedTouches[0]) {
+          spawnHeartAt(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        }
+        lastTap = now;
+      });
+
+      // Tự co giãn mượt mà khi xoay ngang/dọc điện thoại hoặc kéo cửa sổ máy tính
+      let resizeDebounce = null;
+      window.addEventListener('resize', () => {
+        resizeSnowCanvas();
+        clearTimeout(resizeDebounce);
+        resizeDebounce = setTimeout(() => {
+          renderTree();
+        }, 120);
+      });
+    }
+
+    /*************************************************************************
+     * 9. KHỞI CHẠY ỨNG DỤNG KHI TẢI XONG TRANG
+     *************************************************************************/
+    window.onload = function () {
       initStars();
       initFairyLights();
+      buildPickers();
+      applyBackground();
+      renderTree();
+      renderGiftsOnStage();
+      bindEvents();
       resizeSnowCanvas();
-      applyScene();
-      renderTree(true);
       animateSnow();
-      updateMusicUI();
-    });
+    };
   </script>
 </body>
 </html>
