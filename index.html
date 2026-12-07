@@ -11,7 +11,7 @@
   <!-- Google Fonts with full Vietnamese support -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;700;800&family=Dancing+Script:wght@700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;700;800&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -209,6 +209,31 @@
       .drawer-desktop-hidden {
         transform: translateY(115%);
       }
+    }
+
+    /* ================= FLOATING MUSIC ANIMATIONS ================= */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .music-disc-spin {
+      animation: spinSlow 4s linear infinite;
+    }
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: #34d399;
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+    .music-playing .eq-bar {
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .music-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .music-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqBounce {
+      0%   { height: 4px; }
+      100% { height: 14px; }
     }
   </style>
 </head>
@@ -421,6 +446,22 @@
       </div>
     </main>
 
+    <!-- ================= FLOATING MUSIC BUTTON ================= -->
+    <button id="floatingMusicBtn"
+            class="fixed top-4 left-4 z-[40] flex items-center gap-2.5 px-3.5 py-2.5 rounded-full glass-panel text-xs sm:text-sm font-semibold text-slate-100 hover:bg-slate-800/80 active:scale-95 transition-all cursor-pointer"
+            title="Bật/Tắt nhạc Giáng Sinh">
+      <span id="floatingDisc" class="w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-500 to-amber-300 flex items-center justify-center text-[11px] shadow-md shrink-0">🎵</span>
+      <span id="floatingMusicText" class="hidden sm:inline max-w-[140px] truncate">Bật nhạc Noel</span>
+      <span class="flex items-end gap-[2px] h-3.5">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+    </button>
+
+    <!-- Hidden Audio Element for user uploaded music -->
+    <audio id="customAudio" loop preload="none"></audio>
+
     <!-- ================= FLOATING TOGGLE BUTTON ================= -->
     <button id="toggleDrawerBtn"
             class="fixed top-4 right-4 z-[40] flex items-center gap-2 px-3.5 py-2.5 rounded-full glass-panel text-xs sm:text-sm font-semibold text-slate-100 hover:bg-slate-800/80 active:scale-95 transition-all cursor-pointer"
@@ -513,6 +554,7 @@
             <option value="'Baloo 2', cursive">Baloo 2 (Tròn dễ thương)</option>
             <option value="'Dancing Script', cursive">Dancing Script (Thư pháp mềm)</option>
             <option value="'Playfair Display', serif">Playfair Display (Cổ điển sang trọng)</option>
+            <option value="'JetBrains Mono', monospace">JetBrains Mono (Lập trình sắc nét)</option>
           </select>
         </div>
 
@@ -580,6 +622,42 @@
             <span class="text-slate-200 font-medium">🎁 Quà & Người tuyết</span>
           </label>
         </div>
+
+        <!-- 9. Christmas Music Player -->
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-200 font-semibold">🎵 Nhạc Giáng Sinh</span>
+            <button id="musicPlayBtn"
+                    class="px-3 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-semibold transition cursor-pointer">
+              ▶ Phát nhạc
+            </button>
+          </div>
+
+          <select id="musicSourceSelect" class="w-full px-2.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400 cursor-pointer">
+            <option value="jingle">🔔 Jingle Bells (Hộp nhạc)</option>
+            <option value="wish">🎄 We Wish You a Merry Christmas</option>
+            <option value="silent">🌙 Silent Night (Đêm Thánh Vô Cùng)</option>
+            <option value="local">📂 Nhạc tự tải lên từ máy</option>
+          </select>
+
+          <div id="localMusicRow" class="flex items-center gap-2">
+            <label for="musicUpload" class="flex-1 text-center px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-dashed border-white/25 text-slate-200 font-medium cursor-pointer transition truncate">
+              <span id="localMusicLabel">🎧 Tải nhạc từ máy (.mp3 / .wav)</span>
+            </label>
+            <input id="musicUpload" type="file" accept="audio/*" class="hidden" />
+            <button id="clearLocalMusicBtn" class="hidden px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 font-medium cursor-pointer transition shrink-0" title="Xóa nhạc đã tải lên">
+              Xóa
+            </button>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-slate-300 mb-1">
+              <span class="font-medium">Âm lượng</span>
+              <span id="volumeVal" class="text-emerald-300 font-mono">55%</span>
+            </div>
+            <input id="volumeSlider" type="range" min="0" max="100" value="55" />
+          </div>
+        </div>
       </div>
 
       <!-- Drawer Footer Actions -->
@@ -617,7 +695,12 @@
       overlayOpacity: 0.32,
       snowEnabled: true,
       decorEnabled: true,
-      drawerOpen: true
+      drawerOpen: true,
+      musicPlaying: false,
+      musicSource: 'jingle', // 'jingle' | 'wish' | 'silent' | 'local'
+      volume: 0.55,
+      localMusicUrl: null,
+      localMusicName: ''
     };
 
     // ================= DOM ELEMENTS =================
@@ -657,42 +740,257 @@
     const downloadBtn = document.getElementById('downloadBtn');
     const toastEl = document.getElementById('toast');
 
-    // ================= HELPER: TOAST =================
-    let toastTimer = null;
-    function showToast(message) {
-      toastEl.textContent = message;
-      toastEl.classList.remove('opacity-0', 'translate-y-2');
-      toastEl.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.remove('opacity-100', 'translate-y-0');
-        toastEl.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
+    // Music DOM Elements
+    const floatingMusicBtn = document.getElementById('floatingMusicBtn');
+    const floatingDisc = document.getElementById('floatingDisc');
+    const floatingMusicText = document.getElementById('floatingMusicText');
+    const musicPlayBtn = document.getElementById('musicPlayBtn');
+    const musicSourceSelect = document.getElementById('musicSourceSelect');
+    const localMusicRow = document.getElementById('localMusicRow');
+    const localMusicLabel = document.getElementById('localMusicLabel');
+    const musicUpload = document.getElementById('musicUpload');
+    const clearLocalMusicBtn = document.getElementById('clearLocalMusicBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const volumeVal = document.getElementById('volumeVal');
+    const customAudio = document.getElementById('customAudio');
+
+    // ================= CHRISTMAS MUSIC BOX ENGINE (WEB AUDIO API) =================
+    const NOTE_FREQ = {
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77
+    };
+
+    // Format: [melodyNote, beats, optionalHarmonyNote]
+    const MELODIES = {
+      jingle: {
+        title: 'Jingle Bells',
+        tempo: 138,
+        notes: [
+          ['E5',1,'C4'], ['E5',1,null], ['E5',2,'G3'],
+          ['E5',1,'C4'], ['E5',1,null], ['E5',2,'G3'],
+          ['E5',1,'C4'], ['G5',1,null], ['C5',1.5,'E4'], ['D5',0.5,null], ['E5',4,'C4'],
+          ['F5',1,'F3'], ['F5',1,null], ['F5',1.5,'A3'], ['F5',0.5,null],
+          ['F5',1,'C4'], ['E5',1,null], ['E5',1,'G3'], ['E5',0.5,null], ['E5',0.5,null],
+          ['E5',1,'G3'], ['D5',1,null], ['D5',1,'B3'], ['E5',1,null], ['D5',2,'G3'], ['G5',2,'B3'],
+          ['E5',1,'C4'], ['E5',1,null], ['E5',2,'G3'],
+          ['E5',1,'C4'], ['E5',1,null], ['E5',2,'G3'],
+          ['E5',1,'C4'], ['G5',1,null], ['C5',1.5,'E4'], ['D5',0.5,null], ['E5',4,'C4'],
+          ['F5',1,'F3'], ['F5',1,null], ['F5',1.5,'A3'], ['F5',0.5,null],
+          ['F5',1,'C4'], ['E5',1,null], ['E5',1,'G3'], ['E5',0.5,null], ['E5',0.5,null],
+          ['G5',1,'G3'], ['G5',1,null], ['F5',1,'B3'], ['D5',1,null], ['C5',4,'C4']
+        ]
+      },
+      wish: {
+        title: 'Merry Christmas',
+        tempo: 132,
+        notes: [
+          ['G4',1,null],
+          ['C5',1,'C4'], ['C5',0.5,null], ['D5',0.5,null], ['C5',0.5,null], ['B4',0.5,null],
+          ['A4',1,'F3'], ['A4',1,null], ['A4',1,'A3'],
+          ['D5',1,'D4'], ['D5',0.5,null], ['E5',0.5,null], ['D5',0.5,null], ['C5',0.5,null],
+          ['B4',1,'G3'], ['G4',1,null], ['G4',1,'B3'],
+          ['E5',1,'E4'], ['E5',0.5,null], ['F5',0.5,null], ['E5',0.5,null], ['D5',0.5,null],
+          ['C5',1,'A3'], ['A4',1,null], ['G4',0.5,null], ['G4',0.5,null],
+          ['A4',1,'F3'], ['D5',1,'G3'], ['B4',1,'B3'], ['C5',2,'C4'], [null,1,null]
+        ]
+      },
+      silent: {
+        title: 'Silent Night',
+        tempo: 88,
+        notes: [
+          ['G4',1.5,'C4'], ['A4',0.5,null], ['G4',1,null], ['E4',3,'G3'],
+          ['G4',1.5,'C4'], ['A4',0.5,null], ['G4',1,null], ['E4',3,'G3'],
+          ['D5',2,'G3'], ['D5',1,null], ['B4',3,'B3'],
+          ['C5',2,'C4'], ['C5',1,null], ['G4',3,'E4'],
+          ['A4',2,'F3'], ['A4',1,null], ['C5',1.5,'A3'], ['B4',0.5,null], ['A4',1,null],
+          ['G4',1.5,'C4'], ['A4',0.5,null], ['G4',1,null], ['E4',3,'G3'],
+          ['D5',2,'G3'], ['D5',1,null], ['F5',1.5,'B3'], ['D5',0.5,null], ['B4',1,null],
+          ['C5',3,'C4'], ['E5',3,'G3'],
+          ['C5',1.5,'C4'], ['G4',0.5,null], ['E4',1,null], ['G4',1.5,'G3'], ['F4',0.5,null], ['D4',1,null],
+          ['C4',4,'C3'], [null,2,null]
+        ]
+      }
+    };
+
+    let audioCtx = null;
+    let masterGain = null;
+    let melodyTimer = null;
+    let currentStep = 0;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = state.volume;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
     }
 
-    // ================= INIT STARS & FAIRY LIGHTS =================
-    const starPositions = [];
+    // Celesta / Music Box tone with soft ADSR envelope
+    function playMusicBoxNote(freq, durationSec, velocity = 0.24) {
+      if (!audioCtx || !masterGain || !freq) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      // Gentle bell-like overtone one octave higher
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const overtoneGain = audioCtx.createGain();
+      overtoneGain.gain.setValueAtTime(0.14, now);
+      overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.45, durationSec));
+
+      // Smooth ADSR
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.linearRampToValueAtTime(velocity, now + 0.018);
+      noteGain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.55, durationSec * 1.15));
+
+      osc1.connect(noteGain);
+      osc2.connect(overtoneGain);
+      overtoneGain.connect(noteGain);
+      noteGain.connect(masterGain);
+
+      const stopTime = now + Math.max(0.6, durationSec * 1.2);
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(stopTime);
+      osc2.stop(stopTime);
+    }
+
+    function scheduleNextNote() {
+      if (!state.musicPlaying || !MELODIES[state.musicSource]) return;
+      const song = MELODIES[state.musicSource];
+      const [melodyNote, beats, harmonyNote] = song.notes[currentStep];
+      const beatSec = 60 / song.tempo;
+      const durSec = beats * beatSec;
+
+      if (melodyNote && NOTE_FREQ[melodyNote]) {
+        playMusicBoxNote(NOTE_FREQ[melodyNote], durSec, 0.26);
+      }
+      if (harmonyNote && NOTE_FREQ[harmonyNote]) {
+        playMusicBoxNote(NOTE_FREQ[harmonyNote], durSec * 1.35, 0.11);
+      }
+
+      currentStep = (currentStep + 1) % song.notes.length;
+      melodyTimer = setTimeout(scheduleNextNote, durSec * 1000);
+    }
+
+    function stopAllMusic() {
+      clearTimeout(melodyTimer);
+      melodyTimer = null;
+      customAudio.pause();
+      state.musicPlaying = false;
+      updateMusicUI();
+    }
+
+    async function startMusic() {
+      clearTimeout(melodyTimer);
+      customAudio.pause();
+
+      if (MELODIES[state.musicSource]) {
+        ensureAudioContext();
+        state.musicPlaying = true;
+        currentStep = 0;
+        scheduleNextNote();
+        updateMusicUI();
+        return;
+      }
+
+      if (state.musicSource === 'local') {
+        if (!state.localMusicUrl) {
+          showToast('🎧 Vui lòng chọn file nhạc (.mp3/.wav) từ máy trước nhé!');
+          musicUpload.click();
+          return;
+        }
+        customAudio.src = state.localMusicUrl;
+        customAudio.volume = state.volume;
+        try {
+          await customAudio.play();
+          state.musicPlaying = true;
+          updateMusicUI();
+        } catch (err) {
+          state.musicPlaying = false;
+          updateMusicUI();
+          showToast('Không thể phát file nhạc này.');
+        }
+      }
+    }
+
+    function toggleMusic() {
+      if (state.musicPlaying) {
+        stopAllMusic();
+      } else {
+        startMusic();
+      }
+    }
+
+    function updateMusicUI() {
+      if (state.musicPlaying) {
+        floatingMusicBtn.classList.add('music-playing');
+        floatingDisc.classList.add('music-disc-spin');
+        musicPlayBtn.textContent = '⏸ Tạm dừng';
+        musicPlayBtn.classList.replace('bg-emerald-500/25', 'bg-amber-500/25');
+        musicPlayBtn.classList.replace('text-emerald-200', 'text-amber-200');
+        musicPlayBtn.classList.replace('border-emerald-400/40', 'border-amber-400/40');
+
+        const label = MELODIES[state.musicSource]
+          ? MELODIES[state.musicSource].title
+          : (state.localMusicName || 'Nhạc của bạn');
+        floatingMusicText.textContent = label;
+      } else {
+        floatingMusicBtn.classList.remove('music-playing');
+        floatingDisc.classList.remove('music-disc-spin');
+        musicPlayBtn.textContent = '▶ Phát nhạc';
+        musicPlayBtn.classList.replace('bg-amber-500/25', 'bg-emerald-500/25');
+        musicPlayBtn.classList.replace('text-amber-200', 'text-emerald-200');
+        musicPlayBtn.classList.replace('border-amber-400/40', 'border-emerald-400/40');
+        floatingMusicText.textContent = 'Bật nhạc Noel';
+      }
+    }
+
+    // ================= TOAST NOTIFICATION =================
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.style.opacity = '0';
+      }, 2800);
+    }
+
+    // ================= BACKGROUND STARS & FAIRY LIGHTS =================
+    let starPositions = [];
     function initStars() {
       starsLayer.innerHTML = '';
-      starPositions.length = 0;
+      starPositions = [];
       const count = 65;
       for (let i = 0; i < count; i++) {
         const x = Math.random() * 100;
-        const y = Math.random() * 58;
-        const size = 1.2 + Math.random() * 2.4;
-        const dur = (2.2 + Math.random() * 3.5).toFixed(2);
-        const delay = (Math.random() * 4).toFixed(2);
+        const y = Math.random() * 64;
+        const size = 1 + Math.random() * 2.2;
         starPositions.push({ x, y, size });
 
-        const dot = document.createElement('div');
-        dot.className = 'bg-star';
-        dot.style.left = `${x}%`;
-        dot.style.top = `${y}%`;
-        dot.style.width = `${size}px`;
-        dot.style.height = `${size}px`;
-        dot.style.setProperty('--dur', `${dur}s`);
-        dot.style.setProperty('--delay', `${delay}s`);
-        starsLayer.appendChild(dot);
+        const el = document.createElement('span');
+        el.className = 'bg-star';
+        el.style.left = `${x}%`;
+        el.style.top = `${y}%`;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.setProperty('--dur', `${(2 + Math.random() * 3.5).toFixed(2)}s`);
+        el.style.setProperty('--delay', `${(Math.random() * 3).toFixed(2)}s`);
+        starsLayer.appendChild(el);
       }
     }
 
@@ -1446,6 +1744,73 @@
     replayBtn.addEventListener('click', () => renderTree(true));
     downloadBtn.addEventListener('click', exportPNG);
 
+    // Music Event Listeners
+    floatingMusicBtn.addEventListener('click', toggleMusic);
+    musicPlayBtn.addEventListener('click', toggleMusic);
+
+    musicSourceSelect.addEventListener('change', (e) => {
+      state.musicSource = e.target.value;
+      if (state.musicSource === 'local' && !state.localMusicUrl) {
+        musicUpload.click();
+        return;
+      }
+      if (state.musicPlaying) {
+        startMusic();
+      } else {
+        updateMusicUI();
+      }
+    });
+
+    musicUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (state.localMusicUrl) URL.revokeObjectURL(state.localMusicUrl);
+      state.localMusicUrl = URL.createObjectURL(file);
+      state.localMusicName = file.name;
+      localMusicLabel.textContent = `🎵 ${file.name}`;
+      clearLocalMusicBtn.classList.remove('hidden');
+      state.musicSource = 'local';
+      musicSourceSelect.value = 'local';
+      startMusic();
+      showToast(`🎵 Đang phát: ${file.name}`);
+    });
+
+    clearLocalMusicBtn.addEventListener('click', () => {
+      if (state.localMusicUrl) {
+        URL.revokeObjectURL(state.localMusicUrl);
+        state.localMusicUrl = null;
+      }
+      state.localMusicName = '';
+      musicUpload.value = '';
+      localMusicLabel.textContent = '🎧 Tải nhạc từ máy (.mp3 / .wav)';
+      clearLocalMusicBtn.classList.add('hidden');
+      if (state.musicSource === 'local') {
+        const wasPlaying = state.musicPlaying;
+        stopAllMusic();
+        state.musicSource = 'jingle';
+        musicSourceSelect.value = 'jingle';
+        if (wasPlaying) startMusic();
+      }
+      showToast('Đã xóa file nhạc đã tải lên.');
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      state.volume = val / 100;
+      volumeVal.textContent = `${val}%`;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(state.volume, audioCtx.currentTime, 0.02);
+      }
+      customAudio.volume = state.volume;
+    });
+
+    customAudio.addEventListener('error', () => {
+      if (state.musicSource === 'local' && state.musicPlaying) {
+        stopAllMusic();
+        showToast('⚠️ File nhạc không hợp lệ hoặc trình duyệt không hỗ trợ định dạng này.');
+      }
+    });
+
     // Resize listener
     window.addEventListener('resize', () => {
       resizeSnowCanvas();
@@ -1460,6 +1825,7 @@
       applyScene();
       renderTree(true);
       animateSnow();
+      updateMusicUI();
     });
   </script>
 </body>
